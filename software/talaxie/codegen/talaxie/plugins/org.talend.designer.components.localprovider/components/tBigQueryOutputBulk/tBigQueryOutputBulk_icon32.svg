@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100">
+  <g transform="translate(4,-10) scale(0.84)">
+    <polygon points="4,14 48,14 64,30 64,92 4,92" fill="transparent" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" style="opacity: 0.1;"/>
+    <polygon points="4,14 48,14 64,30 64,106 4,106" fill="#9da2a6" stroke="#a4a9ac" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="48,14 64,30 48,30" fill="#5b6a82" stroke="#5b6a82" stroke-width="0"/>
+    <line x1="12" y1="46" x2="44" y2="46" stroke="#ffffff" stroke-width="3"/>
+    <line x1="12" y1="58" x2="48" y2="58" stroke="#ffffff" stroke-width="3"/>
+    <line x1="12" y1="70" x2="48" y2="70" stroke="#ffffff" stroke-width="3"/>
+    <line x1="12" y1="82" x2="48" y2="82" stroke="#ffffff" stroke-width="3"/>
+    <line x1="12" y1="94" x2="48" y2="94" stroke="#ffffff" stroke-width="3"/>
+  </g>
+  <g transform="translate(34,34) scale(3)">
+    <ellipse cx="10.981" cy="11.043" rx="7.689" ry="7.689" fill="#ffffff"/>
+    <path d="M6.73,10.83v2.63A4.91,4.91,0,0,0,8.44,15.2V10.83Z" fill="#aecbfa"/>
+    <path d="M9.89,8.41v7.53A7.62,7.62,0,0,0,11,16,8,8,0,0,0,12,16V8.41Z" fill="#669df6"/>
+    <path d="M13.64,11.86v3.29a5,5,0,0,0,1.7-1.82V11.86Z" fill="#aecbfa"/>
+    <path d="M17.74,16.32l-1.42,1.42a.42.42,0,0,0,0,.6l3.54,3.54a.42.42,0,0,0,.59,0l1.43-1.43a.42.42,0,0,0,0-.59l-3.54-3.54a.42.42,0,0,0-.6,0" fill="#4285f4"/>
+    <path d="M11,2a9,9,0,1,0,9,9,9,9,0,0,0-9-9m0,15.69A6.68,6.68,0,1,1,17.69,11,6.68,6.68,0,0,1,11,17.69" fill="#669df6"/>
+  </g>
+  <g transform="translate(2,4) scale(1.2)">
+    <polygon points="2,2 16,16 34,16 34,6 54,24 34,40 34,30 16,30" fill="transparent" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" style="opacity: 0.5;"/>
+    <polygon points="2,2 16,16 34,16 34,6 54,24 34,40 34,30 16,30" fill="#8abc00" stroke="#79a400" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

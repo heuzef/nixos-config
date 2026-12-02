@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COMPONENT>
+  <HEADER PLATEFORM="ALL" SERIAL="" VERSION="1" STATUS="ALPHA" COMPATIBILITY="ALL" AUTHOR="newjdbc" RELEASE_DATE="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="true" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false" KIT_TYPE="close" KIT_FAMILY="JDBC" KIT_NAME="JDBCClose" KIT_PLUGIN="newjdbc">
+    <SIGNATURE/>
+  </HEADER>
+  <FAMILIES>
+    <FAMILY>Databases/DB Specifics/JDBC</FAMILY>
+  </FAMILIES>
+  <DOCUMENTATION><URL/></DOCUMENTATION>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="0" MAX_INPUT="0"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="CONNECTION" FIELD="COMPONENT_LIST" FILTER="JDBCConnection" NUM_ROW="1"/>
+    <PARAMETER NAME="TACOKIT_COMPONENT_ID" FIELD="TECHNICAL" SHOW="false" NUM_ROW="2"><DEFAULT>bmV3amRiYyNKREJDI0lucHV0Close</DEFAULT></PARAMETER>
+    <PARAMETER NAME="___TACOKIT_COMPONENT_PLUGIN_NAME___" FIELD="TECHNICAL" SHOW="false" NUM_ROW="3"><DEFAULT>newjdbc</DEFAULT></PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION>
+    <IMPORTS>
+      <IMPORT NAME="component-api" MODULE="component-api-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-api/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-spi" MODULE="component-spi-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-spi/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-impl" MODULE="component-runtime-impl-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-impl/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-manager" MODULE="component-runtime-manager-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-manager/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-di" MODULE="component-runtime-di-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-di/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-design-extension" MODULE="component-runtime-design-extension-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-design-extension/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="container-core" MODULE="container-core-1.62.1.jar" MVN="mvn:org.talend.sdk.component/container-core/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-annotation_1.3_spec" MODULE="geronimo-annotation_1.3_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-annotation_1.3_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-json_1.1_spec" MODULE="geronimo-json_1.1_spec-1.3.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-json_1.1_spec/1.3" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-jsonb_1.0_spec" MODULE="geronimo-jsonb_1.0_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-jsonb_1.0_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-jsonb" MODULE="johnzon-jsonb-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-jsonb/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-mapper" MODULE="johnzon-mapper-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-mapper/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-core" MODULE="johnzon-core-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-core/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-finder-shaded" MODULE="xbean-finder-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-finder-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-reflect" MODULE="xbean-reflect-4.20.jar" MVN="mvn:org.apache.xbean/xbean-reflect/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-asm9-shaded" MODULE="xbean-asm9-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-asm9-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="rhino" MODULE="rhino-1.7.14.jar" MVN="mvn:org.mozilla/rhino/1.7.14" REQUIRED="true"/>
+      <IMPORT NAME="HikariCP" MODULE="HikariCP-3.4.2-talend20200325.jar" MVN="mvn:com.zaxxer/HikariCP/3.4.2-talend20200325" REQUIRED="true"/>
+      <IMPORT NAME="commons-codec" MODULE="commons-codec-1.14.jar" MVN="mvn:commons-codec/commons-codec/1.14" REQUIRED="true"/>
+      <IMPORT NAME="talendcsv" MODULE="talendcsv-1.1.0.jar" MVN="mvn:org.talend.components/talendcsv/1.1.0" REQUIRED="true"/>
+      <IMPORT NAME="bcmail-jdk15on" MODULE="bcmail-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcmail-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcutil-jdk15on" MODULE="bcutil-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcutil-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcpkix-jdk15on" MODULE="bcpkix-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcpkix-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcprov-jdk15on" MODULE="bcprov-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcprov-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="newjdbc" MODULE="newjdbc-1.53.0-SNAPSHOT.jar" MVN="mvn:org.talend.components/newjdbc/1.53.0-SNAPSHOT" REQUIRED="true"/>
+    </IMPORTS>
+  </CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="ERROR_MESSAGE" TYPE="id_String" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

@@ -1,0 +1,105 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Azure Storage/Blob</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="azurestorage"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tAzureStorageConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.accountName" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.authenticationType" FIELD="CLOSED_LIST" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>BASIC</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="ACTIVE_DIRECTORY_CLIENT_CREDENTIAL" VALUE="ACTIVE_DIRECTORY_CLIENT_CREDENTIAL"/>
+        <ITEM NAME="MANAGED_IDENTITIES" VALUE="MANAGED_IDENTITIES"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.region" FIELD="CLOSED_LIST" NUM_ROW="14" SHOW_IF="(connection.referencedComponent == '' and ((connection.authenticationType == 'BASIC' and connection.useSharedAccessSignature == 'false') or connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL'))" GENERIC_AFTER="true">
+      <DEFAULT>AZURE_CLOUD</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="AZURE_CLOUD" VALUE="AZURE_CLOUD"/>
+        <ITEM NAME="AZURE_CHINA_CLOUD" VALUE="AZURE_CHINA_CLOUD"/>
+        <ITEM NAME="AZURE_GERMAN_CLOUD" VALUE="AZURE_GERMAN_CLOUD"/>
+        <ITEM NAME="AZURE_US_GOVERNMENT" VALUE="AZURE_US_GOVERNMENT"/>
+        <ITEM NAME="CUSTOM" VALUE="CUSTOM"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.customEndpoint" FIELD="TEXT" NUM_ROW="20" SHOW_IF="(connection.referencedComponent == '' and ((connection.authenticationType == 'BASIC' and (connection.region == 'CUSTOM' and connection.useSharedAccessSignature == 'false')) or (connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL' and connection.region == 'CUSTOM')))">
+      <DEFAULT>&quot;core.windows.net&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.authorityHost" FIELD="TEXT" NUM_ROW="20" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL' and connection.region == 'CUSTOM'))">
+      <DEFAULT>&quot;https://login.microsoftonline.com/&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.accountKey" FIELD="PASSWORD" NUM_ROW="27" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'BASIC' and connection.useSharedAccessSignature == 'false'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.protocol" FIELD="CLOSED_LIST" NUM_ROW="35" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'BASIC' and connection.useSharedAccessSignature == 'false'))">
+      <DEFAULT>HTTPS</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="HTTP" VALUE="HTTP"/>
+        <ITEM NAME="HTTPS" VALUE="HTTPS"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.useSharedAccessSignature" FIELD="CHECK" NUM_ROW="44" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'BASIC')" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sharedAccessSignature" FIELD="TEXT" NUM_ROW="54" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'BASIC' and connection.useSharedAccessSignature == 'true'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.tenantId" FIELD="TEXT" NUM_ROW="65" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientId" FIELD="TEXT" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientSecret" FIELD="PASSWORD" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="container" FIELD="TEXT" NUM_ROW="79">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="localFolder" FIELD="DIRECTORY" NUM_ROW="82">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="remoteFolder" FIELD="TEXT" NUM_ROW="86">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useFileList" FIELD="CHECK" NUM_ROW="91" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="files" FIELD="TABLE" NUM_ROW="97" SHOW_IF="useFileList == 'true'">
+      <ITEMS>
+        <ITEM NAME="fileMask"/>
+        <ITEM NAME="newName"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="104">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="allowEscapePlusSymbol" FIELD="CHECK" NUM_ROW="1">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="CONTAINER" TYPE="id_String" AVAILABILITY="AFTER"/>
+    <RETURN NAME="LOCAL_FOLDER" TYPE="id_String" AVAILABILITY="AFTER"/>
+    <RETURN NAME="REMOTE_FOLDER" TYPE="id_String" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

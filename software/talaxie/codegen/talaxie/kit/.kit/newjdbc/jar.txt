@@ -1,0 +1,1 @@
+repository/org/talend/components/newjdbc/1.53.0-SNAPSHOT/newjdbc-1.53.0-SNAPSHOT.jar

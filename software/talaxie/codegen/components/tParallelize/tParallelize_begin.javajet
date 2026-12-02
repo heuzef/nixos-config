@@ -1,0 +1,247 @@
+<%@ jet
+imports="
+    org.talend.designer.codegen.config.CodeGeneratorArgument
+    org.talend.core.model.process.INode
+    org.talend.core.model.process.IConnection
+    org.talend.core.model.process.ElementParameterParser
+    java.util.List
+"
+%>
+
+<%
+    CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+    INode node = (INode)codeGenArgument.getArgument();
+    String cid = node.getUniqueName();
+
+    // Retrieve Talaxie configuration parameters
+    String waitFor = ElementParameterParser.getValue(node,"__WAIT_FOR__");
+    String sleepTime = ElementParameterParser.getValue(node,"__SLEEPTIME__");
+
+    boolean isLog4jEnabled = ("true").equals(ElementParameterParser.getValue(node.getProcess(), "__LOG4J_ACTIVATE__"));
+    boolean isLog4j2Enabled = ("true").equals(ElementParameterParser.getValue(node.getProcess(), "__LOG4J2_ACTIVATE__"));
+    final String MDC_CLASS = "org.slf4j.MDC";
+
+    // Wait logic operator (Wait for All vs. Wait for First)
+    String operator="";
+    String endOperator="";
+    String internalOperator="==";
+    if (waitFor.compareTo("All")==0) {
+        operator="||";
+        endOperator="false";
+    } else {
+        operator="&&";
+        endOperator="true";
+    }
+
+    String dieOnErrorStr = ElementParameterParser.getValue(node, "__DIE_ON_ERROR__");
+    boolean dieOnError = (dieOnErrorStr!=null&&!("").equals(dieOnErrorStr))?("true").equals(dieOnErrorStr):false;
+%>
+// Talaxie parallel execution initialization
+<%
+    List< ? extends IConnection> conns = node.getOutgoingConnections();
+    int parallelizeCount = 0;
+%>
+    java.util.Map<String, Thread> mt_<%=cid %> = new java.util.HashMap<String, Thread>();
+
+// Clear subprocess state values in the session globalMap
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+    globalMap.remove("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE");
+<%
+        }
+    }
+%>
+
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+            parallelizeCount ++;
+
+            if(parallelizeCount == 1){
+            %>
+                // Secure the globalMap for multi-threaded access
+                java.util.Map concurrentMap_temp_<%=cid%>;
+                if(globalMap instanceof java.util.HashMap){
+                    concurrentMap_temp_<%=cid%> = java.util.Collections.synchronizedMap(globalMap);
+                }else{
+                    concurrentMap_temp_<%=cid%> = globalMap;
+                }
+                final java.util.Map concurrentMap_<%=cid%> = concurrentMap_temp_<%=cid%>;
+            <%
+            }
+            %>
+        runningThreadCount.add(1);
+        String name_<%=conn.getTarget().getUniqueName() %> = "<%=cid %>_" + java.util.UUID.randomUUID().toString();
+        Thread thread_<%=conn.getTarget().getUniqueName() %> = new Thread(new ThreadGroup(name_<%=conn.getTarget().getUniqueName() %>), name_<%=conn.getTarget().getUniqueName() %>){
+            public void run() {
+                java.util.Map threadRunResultMap = new java.util.HashMap();
+                threadRunResultMap.put("errorCode", null);
+                threadRunResultMap.put("status", "");
+                threadLocal.set(threadRunResultMap);
+
+                try {
+                    <%if(isLog4jEnabled){%>
+                        <%if(isLog4j2Enabled){%>
+                            mdcInfo.forEach(<%=MDC_CLASS%>::put);
+                        <%}%>
+                        log.info("<%=cid%> - The subjob starting with the component '<%=conn.getTarget().getUniqueName() %>' starts.");
+                    <%}%>
+                    <%=conn.getTarget().getUniqueName() %>Process(concurrentMap_<%=cid%>);
+                    <%if(isLog4jEnabled){%>
+                        log.info("<%=cid%> - The subjob starting with the component '<%=conn.getTarget().getUniqueName() %>' is done.");
+                    <%}%>
+                } catch (TalendException e) { 
+                    <%if(isLog4jEnabled){%>
+                        log.error("<%=cid%> - Critical error: " + e.getMessage());
+                    <%}%>
+                    concurrentMap_<%=cid%>.put("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE", -1);
+                    e.printStackTrace();
+                } catch (java.lang.Error error) {
+                    <%if(isLog4jEnabled){%>
+                        log.error("<%=cid%> - Fatal JVM error: " + error.getMessage());
+                    <%}%>
+                    concurrentMap_<%=cid%>.put("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE", -1);
+                    error.printStackTrace();
+                } finally {
+                    runningThreadCount.add(-1);
+                }
+            }
+        };
+        thread_<%=conn.getTarget().getUniqueName() %>.start();
+        mt_<%=cid %>.put("<%=conn.getTarget().getUniqueName()%>",thread_<%=conn.getTarget().getUniqueName() %>);
+<%
+        }
+    }
+
+    if(parallelizeCount > 0) { 
+%>
+    // Talaxie thread monitoring loop
+    while(
+(<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        ((globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")==null)?true:((Integer)globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")<%=internalOperator %>0))<%=operator %>
+<%
+        }
+    }
+%> <%=endOperator %>)
+<%
+if (dieOnError) {
+%>
+&&  (<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        ((globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")==null)?true:((Integer)globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE") != -1)) &&
+<%
+        }
+    }
+%> true)
+<%
+}
+%> ) {
+    Thread.sleep(<%=sleepTime %>);
+}
+<%
+if (dieOnError) {
+%>
+// Die on Error management: if one subjob fails, all other subjobs will be shut down
+if(
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        ((globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")==null)?false:((Integer)globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")<%=internalOperator %>-1)) ||
+<%
+        }
+    }
+%>
+false){
+        // Wait for all threads to initialize their status before stopping
+        while(
+        (<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        (globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")==null) ||
+<%
+        }
+    }
+%> false)
+        ) {
+            Thread.sleep(<%=sleepTime %>);
+        }
+
+    // Stop all active task threads
+    while (
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        thread_<%=conn.getTarget().getUniqueName() %>.isAlive() ||
+<%
+        }
+    }
+%>
+    false) {
+        for (Thread thread_<%=cid%> : mt_<%=cid %>.values()) {
+            if (thread_<%=cid%>.isAlive()) {
+                // Thread.stop is no longer available from Java 20
+                try {
+                    thread_<%=cid%>.stop();
+                } catch (UnsupportedOperationException e_<%=cid%>) {
+                    thread_<%=cid%>.interrupt();
+                }
+            }
+        }
+        Thread.sleep(<%=sleepTime %>);
+    }
+    throw new Exception("At least one subjob in Talaxie orchestration failed: stopping parallel execution.");
+}
+<%
+}
+%>
+<%
+if (dieOnError && waitFor.compareTo("All")==0) {
+        operator="||";
+        endOperator="false";
+        internalOperator="==";
+%>
+// Final synchronization wait: ensures all subjobs are fully completed
+    while(
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.PARALLELIZE)) {
+%>
+        ((globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")==null)?true:((Integer)globalMap.get("<%=conn.getTarget().getUniqueName() %>_SUBPROCESS_STATE")<%=internalOperator %>0))<%=operator %>
+<%
+        }
+    }
+%>
+<%=endOperator %>) {
+    Thread.sleep(<%=sleepTime %>);
+}
+<%
+}
+} 
+%>
+
+// Call synchronized next subprocesses (Synchronize links)
+<%
+    for (IConnection conn : conns) {
+        if (conn.getLineStyle().equals(org.talend.core.model.process.EConnectionType.SYNCHRONIZE)) {
+%>
+<%if(isLog4jEnabled){%>
+    log.info("<%=cid%> - The subjob starting with the component '<%=conn.getTarget().getUniqueName() %>' starts.");
+<%}%>
+    <%=conn.getTarget().getUniqueName() %>Process(globalMap);
+<%if(isLog4jEnabled){%>
+    log.info("<%=cid%> - The subjob starting with the component '<%=conn.getTarget().getUniqueName() %>' is done.");
+<%}%>
+<%
+        }
+    }
+%>

@@ -1,0 +1,22 @@
+<%@ jet
+imports="
+    org.talend.core.model.process.INode
+    org.talend.core.model.process.ElementParameterParser
+    org.talend.designer.codegen.config.CodeGeneratorArgument
+" 
+%>
+
+<%
+CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+INode node = (INode)codeGenArgument.getArgument();
+String cid = node.getUniqueName();
+String print = ElementParameterParser.getValue(node,"__PRINT__");
+String then = ElementParameterParser.getValue(node,"__THEN__");
+// Talaxie: the listening port is closed, also on error (it was never closed: it still accepted connections
+// after "close socket", and a second listening on the same port failed with a BindException).
+%>
+
+}
+} finally {
+    ss<%=cid%>.close();
+}

@@ -1,0 +1,116 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Snowflake</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="snowflake"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tSnowflakeConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.account" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.authenticationType" FIELD="CLOSED_LIST" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>BASIC</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="KEY_PAIR" VALUE="KEY_PAIR"/>
+        <ITEM NAME="OAUTH" VALUE="OAUTH"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.userId" FIELD="TEXT" NUM_ROW="13" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType != 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.password" FIELD="PASSWORD" NUM_ROW="18" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'BASIC')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.keyAlias" FIELD="TEXT" NUM_ROW="24" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'KEY_PAIR')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthTokenEndpoint" FIELD="TEXT" NUM_ROW="30" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.clientId" FIELD="TEXT" NUM_ROW="37" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.clientSecret" FIELD="PASSWORD" NUM_ROW="45" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.grantType" FIELD="CLOSED_LIST" NUM_ROW="54" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')" GENERIC_AFTER="true">
+      <DEFAULT>CLIENT_CREDENTIALS</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="CLIENT_CREDENTIALS" VALUE="CLIENT_CREDENTIALS"/>
+        <ITEM NAME="PASSWORD" VALUE="PASSWORD"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthUserName" FIELD="TEXT" NUM_ROW="64" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'OAUTH' and connection.oauthProperties.grantType == 'PASSWORD'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthPassword" FIELD="PASSWORD" NUM_ROW="75" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'OAUTH' and connection.oauthProperties.grantType == 'PASSWORD'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.scope" FIELD="TEXT" NUM_ROW="87" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.warehouse" FIELD="TEXT" NUM_ROW="95" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.schemaName" FIELD="TEXT" NUM_ROW="104" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.db" FIELD="TEXT" NUM_ROW="114" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="table.tableName" FIELD="TEXT" NUM_ROW="117" GENERIC_CHOICES="true" GENERIC_AFTER="true">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="table.main.schema" FIELD="SCHEMA_TYPE" NUM_ROW="120" CONTEXT="MAIN" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="manualQuery" FIELD="CHECK" NUM_ROW="123" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="guessSchema" FIELD="GENERIC_BUTTON" NUM_ROW="123" SHOW_IF="manualQuery == 'true'" GENERIC_VALIDATE="true" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="condition" FIELD="TEXT" NUM_ROW="127" SHOW_IF="manualQuery == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="query" FIELD="MEMO_SQL" NUM_ROW="132" SHOW_IF="manualQuery == 'true'" NB_LINES="5">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.autoCommit" FIELD="CHECK" NUM_ROW="2" SHOW="false">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.jdbcParameters" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.loginTimeout" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>15</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.role" FIELD="TEXT" NUM_ROW="14" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.regionID" FIELD="TEXT" NUM_ROW="20" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="convertColumnsAndTableToUppercase" FIELD="CHECK" NUM_ROW="22" SHOW_IF="manualQuery == 'false'">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

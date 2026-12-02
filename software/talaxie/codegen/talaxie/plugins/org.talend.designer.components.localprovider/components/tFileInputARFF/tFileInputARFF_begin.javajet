@@ -1,0 +1,128 @@
+<%@ jet 
+imports="
+    org.talend.core.model.process.INode 
+    org.talend.core.model.process.ElementParameterParser 
+    org.talend.core.model.metadata.IMetadataTable 
+    org.talend.core.model.metadata.IMetadataColumn 
+    org.talend.core.model.process.IConnection
+    org.talend.core.model.process.IConnectionCategory
+    org.talend.designer.codegen.config.CodeGeneratorArgument
+    java.util.List
+    org.talend.core.model.metadata.types.JavaTypesManager
+    org.talend.core.model.metadata.types.JavaType
+" 
+%>
+
+<%@ include file="../templates/Log4j/Log4jFileUtil.javajet"%> 
+
+<%
+CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+INode node = (INode)codeGenArgument.getArgument();
+List<IMetadataTable> metadatas = node.getMetadataList();
+if ((metadatas!=null)&&(metadatas.size()>0)) {
+    IMetadataTable metadata = metadatas.get(0);
+    if (metadata!=null) {
+        String cid = node.getUniqueName();      
+        String filename = ElementParameterParser.getValue(node,"__FILENAME__");
+    	String encoding = ElementParameterParser.getValue(node,"__ENCODING__");
+    	
+        log4jFileUtil.componentStartInfo(node);
+%>		
+		int nb_line_<%=cid%> = 0;
+		int totalLine<%=cid %> = 0;
+		String filename<%=cid%>=<%=filename%>;
+		java.io.BufferedReader bufferedReader_<%=cid%> = null;
+		try{
+			// Talaxie: the file is read with the chosen encoding
+			bufferedReader_<%=cid%>=new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(filename<%=cid%>), <%=encoding%>));
+			weka.core.Instances data<%=cid%> = new weka.core.Instances(bufferedReader_<%=cid%>);
+        	data<%=cid%>.setClassIndex(data<%=cid%>.numAttributes()-1);
+        	
+        	<%log4jFileUtil.startRetriveDataInfo();%>
+        	
+        	//read line
+        	for(int lineNo=0;lineNo<data<%=cid%>.numInstances();lineNo++){
+           	//read column
+            
+            
+            
+ <%
+ 
+ List< ? extends IConnection> conns = node.getOutgoingSortedConnections();
+ String firstConnName = "";
+ if (conns!=null) {
+     if (conns.size()>0) {
+         for(IConnection conn:conns){
+         firstConnName = conn.getName();
+         
+         if (conn.getLineStyle().hasConnectionCategory(IConnectionCategory.DATA)) {%><%  
+             List<IMetadataColumn> listColumns = metadata.getListColumns();
+             int colNo = 0;
+%>
+                     weka.core.Instance instance_<%=cid%> = data<%=cid%>.instance(lineNo);
+<%
+             for (IMetadataColumn column: listColumns) {
+                 String talendType = column.getTalendType();
+                 JavaType javaType = JavaTypesManager.getJavaTypeFromId(talendType);
+                 String typeToGenerate = JavaTypesManager.getTypeToGenerate(talendType, column.isNullable());
+                 boolean isPrimitive = JavaTypesManager.isJavaPrimitiveType(javaType, column.isNullable());
+                 boolean hasDefault = column.getDefault() != null && column.getDefault().length() > 0;
+                 String target = conn.getName() + "." + column.getLabel();
+                 // Talaxie: a value read from a numeric attribute, or the text of the other attributes
+                 String text = "(data" + cid + ".attribute(" + colNo + ").isNumeric() ? String.valueOf(instance_" + cid + ".value(" + colNo + ")) : instance_" + cid + ".stringValue(" + colNo + "))";
+%>
+                     // Talaxie: a missing value (?) gives null, the default value, or the usual error
+                     if (instance_<%=cid%>.isMissing(<%=colNo%>)) {
+<%               if (isPrimitive && !hasDefault) {%>
+                         throw new RuntimeException("Value is empty for column : '<%=column.getLabel()%>' in '<%=conn.getName()%>' connection, value is invalid or this column should be nullable or have a default value.");
+<%               } else {%>
+                         <%=target%> = <%=JavaTypesManager.getDefaultValueFromJavaType(typeToGenerate, column.getDefault())%>;
+<%               }%>
+                     } else {
+<%               if(("id_String").equals(talendType)){%>
+                         <%=target%> = instance_<%=cid%>.stringValue(<%=colNo%>);
+<%               }else if(("id_Date").equals(talendType)){%>
+                         <%=target%> = new java.text.SimpleDateFormat(<%=column.getPattern()%>).parse(instance_<%=cid%>.stringValue(<%=colNo%>));
+<%               }else if(("id_Boolean").equals(talendType)){%>
+                         <%=target%> = data<%=cid%>.attribute(<%=colNo%>).isNumeric() ? instance_<%=cid%>.value(<%=colNo%>) != 0 : routines.system.ParserUtils.parseTo_boolean(instance_<%=cid%>.stringValue(<%=colNo%>));
+<%               }else if(("id_BigDecimal").equals(talendType)){%>
+                         <%=target%> = data<%=cid%>.attribute(<%=colNo%>).isNumeric() ? java.math.BigDecimal.valueOf(instance_<%=cid%>.value(<%=colNo%>)) : new java.math.BigDecimal(instance_<%=cid%>.stringValue(<%=colNo%>));
+<%               }else if(("id_Object").equals(talendType)){%>
+                         <%=target%> = data<%=cid%>.attribute(<%=colNo%>).isNumeric() ? (Object) Double.valueOf(instance_<%=cid%>.value(<%=colNo%>)) : instance_<%=cid%>.stringValue(<%=colNo%>);
+<%               }else if(("id_List").equals(talendType)){%>
+                         <%=target%> = routines.system.ParserUtils.parseTo_List(<%=text%>, ",");
+<%               }else if(("id_byte[]").equals(talendType)){%>
+                         <%=target%> = <%=text%>.getBytes(<%=encoding%>);
+<%               }else{%>
+                         <%=target%> = (<%=javaType.getPrimitiveClass()%>)instance_<%=cid%>.value(<%=colNo%>);
+<%               }%>
+                     }
+<%
+                 colNo++;
+             }
+             
+             log4jFileUtil.debugRetriveData(node,false);
+             
+         }
+        } 
+     }
+ }
+%>
+
+
+
+
+
+             
+        //}
+<%
+    }// end if (metadata!=null) 
+}// end if ((metadatas!=null)&&(metadatas.size()>0)) 
+%>
+
+		
+		
+		
+		
+		
+		

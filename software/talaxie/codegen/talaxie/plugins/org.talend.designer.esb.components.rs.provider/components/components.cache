@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<component_cache:ComponentsCache xmlns:component_cache="http://www.talend.org/component_cache">
+  <componentEntryMap key="tRESTRequest">
+    <value originalFamilyName="ESB/REST" version="0.101" uriString="/components/tRESTRequest/tRESTRequest_java.xml" pathSource="components" repositoryType="METADATA_DATASERVICES_REST" sourceBundleName="org.talend.designer.esb.components.rs.provider" providerId="org.talend.designer.esb.components.rs.provider.ComponentsProvider">
+      <componentNames>tRESTRequestLoop</componentNames>
+      <componentNames>tRESTRequestIn</componentNames>
+      <importType mODULEGROUP="camel-core" rEQUIREDIF="(SERVICE_LOCATOR == 'true')"/>
+      <importType mODULEGROUP="esb-java-11-group" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="cxf-rt-rs-service-description-common-openapi-4.1.0.jar" nAME="cxf-rt-rs-service-description-common-openapi-4.1.0" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/cxf-rt-rs-service-description-common-openapi-4.1.0.jar" MVN="mvn:org.apache.cxf/cxf-rt-rs-service-description-common-openapi/4.1.0"/>
+      <importType mODULE="commons-lang3-3.8.1.jar" nAME="commons-lang3" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:org.apache.commons/commons-lang3/3.8.1"/>
+      <importType mODULE="slf4j-api-1.7.34.jar" nAME="slf4j-api-1.7.34" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/slf4j-api-1.7.34.jar" MVN="mvn:org.slf4j/slf4j-api/1.7.34"/>
+      <importType mODULE="reflections-0.9.11.jar" nAME="reflections-0.9.11" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/reflections-0.9.11.jar" MVN="mvn:org.reflections/reflections/0.9.11"/>
+      <importType mODULE="jackson-core-2.14.3.jar" nAME="jackson-core-2.14.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jackson-core-2.14.3.jar" MVN="mvn:com.fasterxml.jackson.core/jackson-core/2.14.3"/>
+      <importType mODULE="jackson-databind-2.14.3.jar" nAME="jackson-databind-2.14.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jackson-databind-2.14.3.jar" MVN="mvn:com.fasterxml.jackson.core/jackson-databind/2.14.3"/>
+      <importType mODULE="jackson-dataformat-yaml-2.14.3.jar" nAME="jackson-dataformat-yaml-2.14.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jackson-dataformat-yaml-2.14.3.jar" MVN="mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/2.14.3"/>
+      <importType mODULE="jackson-annotations-2.14.3.jar" nAME="jackson-annotations-2.14.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jackson-annotations-2.14.3.jar" MVN="mvn:com.fasterxml.jackson.core/jackson-annotations/2.14.3"/>
+      <importType mODULE="guava-32.0.1-jre.jar" nAME="guava-32.0.1-jre.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/guava-32.0.1-jre.jar" MVN="mvn:com.google.guava/guava/32.0.1-jre"/>
+      <importType mODULE="jakarta.validation-api-3.0.2.jar" nAME="jakarta.validation-api-3.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.validation-api-3.0.2.jar" MVN="mvn:jakarta.validation/jakarta.validation-api/3.0.2"/>
+      <importType mODULE="snakeyaml-1.32.jar" nAME="snakeyaml-1.32" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/snakeyaml-1.32.jar" MVN="mvn:org.yaml/snakeyaml/1.32"/>
+      <importType mODULE="jakarta.xml.bind-api-4.0.2.jar" nAME="jakarta.xml.bind-api-4.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.bind-api-4.0.2.jar" MVN="mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.2"/>
+      <importType mODULE="delight-rhino-sandbox-0.0.15.jar" nAME="delight-rhino-sandbox" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:org.javadelight/delight-rhino-sandbox/0.0.15"/>
+      <importType mODULE="rhino-1.7.14.jar" nAME="rhino" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:org.mozilla/rhino/1.7.14"/>
+      <importType mODULEGROUP="security-common" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="spring-context" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="tRESTResponse">
+    <value originalFamilyName="ESB/REST" version="0.101" uriString="/components/tRESTResponse/tRESTResponse_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.rs.provider" providerId="org.talend.designer.esb.components.rs.provider.ComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="tRESTRequestIn">
+    <value originalFamilyName="Technical" version="0.101" isTechnical="true" uriString="/components/tRESTRequestIn/tRESTRequestIn_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.rs.provider" providerId="org.talend.designer.esb.components.rs.provider.ComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="tRESTRequestLoop">
+    <value originalFamilyName="Technical" version="0.101" isTechnical="true" uriString="/components/tRESTRequestLoop/tRESTRequestLoop_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.rs.provider" providerId="org.talend.designer.esb.components.rs.provider.ComponentsProvider">
+      <importType mODULE="dom4j-2.1.3.jar" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:org.dom4j/dom4j/2.1.3"/>
+      <importType mODULEGROUP="cxf-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="cxf-rt-rs-client" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="cxf-rt-transports-http-jetty" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="cxf-rt-rs-service-description" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="spring-context" rEQUIREDIF="(SERVICE_LOCATOR == 'true') OR (SERVICE_ACTIVITY_MONITOR == 'true')"/>
+      <importType mODULEGROUP="locator" rEQUIREDIF="SERVICE_LOCATOR == 'true'"/>
+      <importType mODULEGROUP="sam-agent" rEQUIREDIF="SERVICE_ACTIVITY_MONITOR == 'true'"/>
+      <importType mODULEGROUP="correlationid-policy" rEQUIREDIF="(USE_BUSINESS_CORRELATION == 'true')"/>
+    </value>
+  </componentEntryMap>
+</component_cache:ComponentsCache>

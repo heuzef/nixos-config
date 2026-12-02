@@ -1,0 +1,12 @@
+Talend Spatial (Apache License 2.0), livré avec Ruxie par codegen/spatial.sh depuis le fork Deilink
+(branche java21, commit e60208c ; modifications locales éventuelles comprises).
+
+Changements par rapport à Talend Spatial 7.4.1, pour Java 21 :
+- GeoTools 8.5 → 35.2, JTS 1.12 → 1.20 : paquets com.vividsolutions.jts → org.locationtech.jts, org.opengis →
+  org.geotools.api, classes de données sous org.geotools.api.data, WFS par gt-wfs-ng ;
+- sGeoOutput : journaux de GeoTools réglés par java.util.logging (plus de console log4j 1) ;
+- bibliothèques déclarées en URI Maven par groupes (plugin.xml du plugin des composants) au lieu des 118 jars
+  livrés dans le dossier de sGeoInput ; org.talend.sdi.jar reconstruit par java21/pom.xml.
+
+Non portés : composants GDAL/OGR (sOgrInput, sOgrOutput, sGdalInfoInput, sOGRInfoInput) et composants du bac à
+sable, laissés tels quels.

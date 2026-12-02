@@ -1,0 +1,220 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Business/Marketo</FAMILY>
+    <FAMILY>Cloud/Marketo</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="marketo"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tMarketoConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.endpoint" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;https://123-ABC-456.mktorest.com/rest&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientAccessId" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.secretKey" FIELD="PASSWORD" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaInput.schema" FIELD="SCHEMA_TYPE" NUM_ROW="12" CONTEXT="FLOW" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="inputOperation" FIELD="CLOSED_LIST" NUM_ROW="15" GENERIC_CHOICES="true" GENERIC_VALIDATE="true" GENERIC_AFTER="true">
+      <DEFAULT>getLead</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="getLead" VALUE="getLead"/>
+        <ITEM NAME="getMultipleLeads" VALUE="getMultipleLeads"/>
+        <ITEM NAME="getLeadActivity" VALUE="getLeadActivity"/>
+        <ITEM NAME="getLeadChanges" VALUE="getLeadChanges"/>
+        <ITEM NAME="CustomObject" VALUE="CustomObject"/>
+        <ITEM NAME="Company" VALUE="Company"/>
+        <ITEM NAME="Opportunity" VALUE="Opportunity"/>
+        <ITEM NAME="OpportunityRole" VALUE="OpportunityRole"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectAction" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>describe</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="describe" VALUE="describe"/>
+        <ITEM NAME="list" VALUE="list"/>
+        <ITEM NAME="get" VALUE="get"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="standardAction" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>describe</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="describe" VALUE="describe"/>
+        <ITEM NAME="get" VALUE="get"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectName" FIELD="TEXT" NUM_ROW="19" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="fetchCustomObjectSchema" FIELD="GENERIC_BUTTON" NUM_ROW="19" SHOW="false" GENERIC_VALIDATE="true" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="customObjectNames" FIELD="TEXT" NUM_ROW="24" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectFilterType" FIELD="TEXT" NUM_ROW="30" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectFilterValues" FIELD="TEXT" NUM_ROW="30" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useCompoundKey" FIELD="CHECK" NUM_ROW="37" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="compoundKey" FIELD="TABLE" NUM_ROW="45" SHOW="false">
+      <ITEMS>
+        <ITEM NAME="keyName"/>
+        <ITEM NAME="keyValue"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="fetchCompoundKey" FIELD="GENERIC_BUTTON" NUM_ROW="54" SHOW="false" GENERIC_VALIDATE="true" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="mappingInput" FIELD="TABLE" NUM_ROW="64" GENERIC_CHOICES="true">
+      <ITEMS>
+        <ITEM NAME="columnName"/>
+        <ITEM NAME="marketoColumnName"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="leadSelectorSOAP" FIELD="CLOSED_LIST" NUM_ROW="75" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>LeadKeySelector</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="LeadKeySelector" VALUE="LeadKeySelector"/>
+        <ITEM NAME="StaticListSelector" VALUE="StaticListSelector"/>
+        <ITEM NAME="LastUpdateAtSelector" VALUE="LastUpdateAtSelector"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="leadSelectorREST" FIELD="CLOSED_LIST" NUM_ROW="87" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>LeadKeySelector</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="LeadKeySelector" VALUE="LeadKeySelector"/>
+        <ITEM NAME="StaticListSelector" VALUE="StaticListSelector"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="leadKeyTypeREST" FIELD="CLOSED_LIST" NUM_ROW="87" GENERIC_AFTER="true">
+      <DEFAULT>id</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="id" VALUE="id"/>
+        <ITEM NAME="cookie" VALUE="cookie"/>
+        <ITEM NAME="email" VALUE="email"/>
+        <ITEM NAME="twitterId" VALUE="twitterId"/>
+        <ITEM NAME="facebookId" VALUE="facebookId"/>
+        <ITEM NAME="linkedInId" VALUE="linkedInId"/>
+        <ITEM NAME="sfdcAccountId" VALUE="sfdcAccountId"/>
+        <ITEM NAME="sfdcContactId" VALUE="sfdcContactId"/>
+        <ITEM NAME="sfdcLeadId" VALUE="sfdcLeadId"/>
+        <ITEM NAME="sfdcLeadOwnerId" VALUE="sfdcLeadOwnerId"/>
+        <ITEM NAME="sfdcOpptyId" VALUE="sfdcOpptyId"/>
+        <ITEM NAME="Custom" VALUE="Custom"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="leadKeyTypeSOAP" FIELD="CLOSED_LIST" NUM_ROW="87" SHOW="false">
+      <DEFAULT>IDNUM</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="IDNUM" VALUE="IDNUM"/>
+        <ITEM NAME="COOKIE" VALUE="COOKIE"/>
+        <ITEM NAME="EMAIL" VALUE="EMAIL"/>
+        <ITEM NAME="SFDCLEADID" VALUE="SFDCLEADID"/>
+        <ITEM NAME="LEADOWNEREMAIL" VALUE="LEADOWNEREMAIL"/>
+        <ITEM NAME="SFDCACCOUNTID" VALUE="SFDCACCOUNTID"/>
+        <ITEM NAME="SFDCCONTACTID" VALUE="SFDCCONTACTID"/>
+        <ITEM NAME="SFDCLEADOWNERID" VALUE="SFDCLEADOWNERID"/>
+        <ITEM NAME="SFDCOPPTYID" VALUE="SFDCOPPTYID"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customLeadKeyType" FIELD="TEXT" NUM_ROW="87" SHOW_IF="leadKeyTypeREST == 'Custom'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="leadKeyValue" FIELD="TEXT" NUM_ROW="87">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="leadKeyValues" FIELD="TEXT" NUM_ROW="87" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="listParam" FIELD="CLOSED_LIST" NUM_ROW="100" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>STATIC_LIST_NAME</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="STATIC_LIST_NAME" VALUE="STATIC_LIST_NAME"/>
+        <ITEM NAME="STATIC_LIST_ID" VALUE="STATIC_LIST_ID"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="listParamListName" FIELD="TEXT" NUM_ROW="100" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="listParamListId" FIELD="TEXT" NUM_ROW="100" SHOW="false">
+    </PARAMETER>
+    <PARAMETER NAME="oldestCreateDate" FIELD="TEXT" NUM_ROW="114" SHOW="false">
+      <DEFAULT>&quot;yyyy-MM-dd HH:mm:ss Z&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="latestCreateDate" FIELD="TEXT" NUM_ROW="114" SHOW="false">
+      <DEFAULT>&quot;yyyy-MM-dd HH:mm:ss Z&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oldestUpdateDate" FIELD="TEXT" NUM_ROW="129" SHOW="false">
+      <DEFAULT>&quot;yyyy-MM-dd HH:mm:ss Z&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="latestUpdateDate" FIELD="TEXT" NUM_ROW="129" SHOW="false">
+      <DEFAULT>&quot;yyyy-MM-dd HH:mm:ss Z&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="setIncludeTypes" FIELD="CHECK" NUM_ROW="145" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="includeTypes" FIELD="TABLE" NUM_ROW="162" SHOW="false">
+      <ITEMS>
+        <ITEM NAME="type"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="setExcludeTypes" FIELD="CHECK" NUM_ROW="180" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="excludeTypes" FIELD="TABLE" NUM_ROW="199" SHOW="false">
+      <ITEMS>
+        <ITEM NAME="type"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="fieldList" FIELD="TEXT" NUM_ROW="219" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sinceDateTime" FIELD="TEXT" NUM_ROW="240" SHOW="false">
+      <DEFAULT>&quot;yyyy-MM-dd HH:mm:ss Z&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="batchSize" FIELD="TEXT" NUM_ROW="262" SHOW="false">
+      <DEFAULT>300</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="285">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaFlow.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="MAIN"/>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.apiMode" FIELD="CLOSED_LIST" NUM_ROW="2" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>REST</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="REST" VALUE="REST"/>
+        <ITEM NAME="SOAP" VALUE="SOAP"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.maxReconnAttemps" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>5</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.attemptsIntervalTime" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>1000</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_CALL" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

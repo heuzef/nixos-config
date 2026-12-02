@@ -1,0 +1,143 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="false" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="true"/>
+  <FAMILIES>
+    <FAMILY>Business/Marketo</FAMILY>
+    <FAMILY>Cloud/Marketo</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR NAME="REJECT" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW" LINE_STYLE="2" COLOR="FF0000"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="marketo"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tMarketoConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.endpoint" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;https://123-ABC-456.mktorest.com/rest&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientAccessId" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.secretKey" FIELD="PASSWORD" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaInput.schema" FIELD="SCHEMA_TYPE" NUM_ROW="12" CONTEXT="FLOW" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="outputOperation" FIELD="CLOSED_LIST" NUM_ROW="15" GENERIC_CHOICES="true" GENERIC_VALIDATE="true" GENERIC_AFTER="true">
+      <DEFAULT>syncLead</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="syncLead" VALUE="syncLead"/>
+        <ITEM NAME="syncMultipleLeads" VALUE="syncMultipleLeads"/>
+        <ITEM NAME="deleteLeads" VALUE="deleteLeads"/>
+        <ITEM NAME="syncCustomObjects" VALUE="syncCustomObjects"/>
+        <ITEM NAME="deleteCustomObjects" VALUE="deleteCustomObjects"/>
+        <ITEM NAME="syncCompanies" VALUE="syncCompanies"/>
+        <ITEM NAME="deleteCompanies" VALUE="deleteCompanies"/>
+        <ITEM NAME="syncOpportunities" VALUE="syncOpportunities"/>
+        <ITEM NAME="deleteOpportunities" VALUE="deleteOpportunities"/>
+        <ITEM NAME="syncOpportunityRoles" VALUE="syncOpportunityRoles"/>
+        <ITEM NAME="deleteOpportunityRoles" VALUE="deleteOpportunityRoles"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="operationType" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW_IF="deDupeEnabled == 'false'">
+      <DEFAULT>createOnly</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="createOnly" VALUE="createOnly"/>
+        <ITEM NAME="updateOnly" VALUE="updateOnly"/>
+        <ITEM NAME="createOrUpdate" VALUE="createOrUpdate"/>
+        <ITEM NAME="createDuplicate" VALUE="createDuplicate"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectSyncAction" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>createOrUpdate</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="createOnly" VALUE="createOnly"/>
+        <ITEM NAME="updateOnly" VALUE="updateOnly"/>
+        <ITEM NAME="createOrUpdate" VALUE="createOrUpdate"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectDedupeBy" FIELD="TEXT" NUM_ROW="15" SHOW="false">
+      <DEFAULT>&quot;dedupeFields&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectDeleteBy" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW="false">
+      <DEFAULT>idField</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="idField" VALUE="idField"/>
+        <ITEM NAME="dedupeFields" VALUE="dedupeFields"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customObjectName" FIELD="TEXT" NUM_ROW="19" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="lookupField" FIELD="CLOSED_LIST" NUM_ROW="24" SHOW_IF="deDupeEnabled == 'false'" GENERIC_AFTER="true">
+      <DEFAULT>email</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="id" VALUE="id"/>
+        <ITEM NAME="cookie" VALUE="cookie"/>
+        <ITEM NAME="email" VALUE="email"/>
+        <ITEM NAME="twitterId" VALUE="twitterId"/>
+        <ITEM NAME="facebookId" VALUE="facebookId"/>
+        <ITEM NAME="linkedInId" VALUE="linkedInId"/>
+        <ITEM NAME="sfdcAccountId" VALUE="sfdcAccountId"/>
+        <ITEM NAME="sfdcContactId" VALUE="sfdcContactId"/>
+        <ITEM NAME="sfdcLeadId" VALUE="sfdcLeadId"/>
+        <ITEM NAME="sfdcLeadOwnerId" VALUE="sfdcLeadOwnerId"/>
+        <ITEM NAME="sfdcOpptyId" VALUE="sfdcOpptyId"/>
+        <ITEM NAME="Custom" VALUE="Custom"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customLookupField" FIELD="TEXT" NUM_ROW="24" SHOW_IF="(lookupField == 'Custom' and deDupeEnabled == 'false')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="mappingInput" FIELD="TABLE" NUM_ROW="30" SHOW="false" GENERIC_CHOICES="true">
+      <ITEMS>
+        <ITEM NAME="columnName"/>
+        <ITEM NAME="marketoColumnName"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="deDupeEnabled" FIELD="CHECK" NUM_ROW="37" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="deleteLeadsInBatch" FIELD="CHECK" NUM_ROW="45" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="batchSize" FIELD="TEXT" NUM_ROW="54" SHOW="false">
+      <DEFAULT>300</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="64">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaFlow.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="MAIN"/>
+    <PARAMETER NAME="schemaReject.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="REJECT"/>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.apiMode" FIELD="CLOSED_LIST" NUM_ROW="2" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>REST</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="REST" VALUE="REST"/>
+        <ITEM NAME="SOAP" VALUE="SOAP"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.maxReconnAttemps" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>5</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.attemptsIntervalTime" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>1000</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_CALL" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_SUCCESS" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_REJECT" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

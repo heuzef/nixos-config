@@ -1,0 +1,130 @@
+<%@ jet 
+    imports="
+        org.talend.core.model.metadata.IMetadataTable
+        org.talend.core.model.metadata.IMetadataColumn
+        org.talend.core.model.metadata.types.JavaType
+        org.talend.core.model.metadata.types.JavaTypesManager
+        org.talend.core.model.process.INode 
+        org.talend.core.model.process.IConnection
+        org.talend.core.model.process.EConnectionType 
+        org.talend.core.model.process.ElementParameterParser
+        org.talend.designer.codegen.config.CodeGeneratorArgument
+        java.util.List
+    "
+%>
+<%
+CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+INode node = (INode)codeGenArgument.getArgument();
+
+String dbCol = ElementParameterParser.getValue(node,"__DB_COL__");
+String formatType = ElementParameterParser.getValue(node,"__FORMAT_TYPE__");
+String geometryType = ElementParameterParser.getValue(node,"__GEOMETRY_TYPE__");
+String md = ElementParameterParser.getValue(node,"__MD__");
+String forceCRS = ElementParameterParser.getValue(node,"__FORCE_CRS__");
+
+
+
+List<IMetadataTable> metadatas = node.getMetadataList();
+if ((metadatas!=null)&&(metadatas.size()>0)) {
+    IMetadataTable metadata = metadatas.get(0);
+    if (metadata!=null) {
+        String cid = node.getUniqueName();
+
+        List< ? extends IConnection> conns = node.getIncomingConnections();
+        for (IConnection conn : conns) {
+            if ((conn.getLineStyle().equals(EConnectionType.FLOW_MAIN)) || (conn.getLineStyle().equals(EConnectionType.FLOW_REF))) {
+%>
+	if(writer_<%=cid%>.hasNext()){
+//		System.out.println("hasNext was needed?");
+	}else{
+//		System.out.println("ok with the hasNext");
+	}
+
+org.geotools.api.feature.simple.SimpleFeature outFeature_<%=cid%> = writer_<%=cid%>.next();                  
+<%  
+                for (IMetadataColumn column : metadata.getListColumns()) {
+                    String typeToGenerate = JavaTypesManager.getTypeToGenerate(column.getTalendType(), column.isNullable());
+                    
+                    
+                    if (typeToGenerate.equals("Geometry")) {
+%>
+
+// TODO: don't we want to accept null geometries for PostGIS
+if (<%=conn.getName() %>.<%=column.getLabel() %> == null) 
+    continue;
+Geometry currentGeom_<%=cid %> = <%=conn.getName() %>.<%=column.getLabel() %>;    
+if (currentGeom_<%=cid %>.isEmpty())
+    continue;
+<%
+                        if (formatType.equals("POSTGIS")) {
+%>
+
+outFeature_<%=cid%>.setAttribute(
+    map_<%=cid %>.get(<%=dbCol %>), currentGeom_<%=cid %>._getInternalGeometry());
+<%
+                        } else {
+%>
+outFeature_<%=cid%>.setAttribute(
+    map_<%=cid %>.get("<%=column.getLabel() %>"), currentGeom_<%=cid %>._getInternalGeometry());
+<%
+                         }
+                         
+                         
+                        if (formatType.equals("SHAPEFILE") && !forceCRS.equals("true")) {
+%>        
+/* Projection for shapefile - if not forced, set using feature CRS*/
+if (nbFeature_<%=cid%> == 0) {
+    org.geotools.api.referencing.crs.CoordinateReferenceSystem crs_<%=cid %> = 
+        currentGeom_<%=cid %>.getCRS();
+    if (crs_<%=cid %> != null)
+        ((org.geotools.data.shapefile.ShapefileDataStore)store_<%=cid %>).forceSchemaCRS(crs_<%=cid %>);
+}
+
+// Test geometry type according to shapefile type
+String currentGeomType_<%=cid %> = currentGeom_<%=cid %>.getGeometryType();
+if (!geometryType_<%=cid %>.equals(currentGeomType_<%=cid %>)) {
+	
+	String e = "Geometry type (" + currentGeomType_<%=cid %> 
+			+ ") does not match Shapefile geometry type (" 
+			+ geometryType_<%=cid %> 
+			+ "). Row #" + nbFeature_<%=cid%>;
+	RuntimeException ex = new RuntimeException(e);
+	throw new TalendException(ex, currentComponent, globalMap);
+}
+
+<%
+                        }
+                        
+                        
+                        
+                    } else {
+                    
+%>
+
+outFeature_<%=cid%>.setAttribute(
+    map_<%=cid %>.get("<%=column.getLabel()%>"), <%=conn.getName() %>.<%=column.getLabel() %>);
+
+<%
+                    }
+                }
+                if (md.equals("true")) {
+%>
+/* Computing extent for metadata */
+bbox<%=cid %>.expandToInclude(new org.geotools.geometry.jts.ReferencedEnvelope(outFeature_<%=cid%>.getBounds()));
+<%
+                }
+%>
+try {
+  writer_<%=cid%>.write();
+} catch (Exception e) {
+  System.out.println(e.getMessage());
+}
+<%
+            }
+%>      
+nbFeature_<%=cid%> ++;
+<%
+        }
+    }
+}
+%>

@@ -1,0 +1,106 @@
+<%@ jet 
+imports="
+    org.talend.core.model.process.INode 
+    org.talend.core.model.process.ElementParameterParser 
+    org.talend.designer.codegen.config.CodeGeneratorArgument
+    org.talend.core.model.utils.NodeUtil
+" 
+%>
+
+<%
+CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+INode node = (INode)codeGenArgument.getArgument();
+String cid = node.getUniqueName();
+String table = ElementParameterParser.getValue(node,"__TABLE__");
+String connection = ElementParameterParser.getValue(node,"__CONNECTION__");
+String max = ElementParameterParser.getValue(node,"__MAX_ITERATIONS__");
+String operator = ElementParameterParser.getValue(node,"__OPERATOR__");
+String value = ElementParameterParser.getValue(node,"__VALUE__");
+boolean isEnableWhereClause = ("true").equals(ElementParameterParser.getValue(node,"__ENABLE_WHERE_CLAUSE__"));
+boolean isEnableSQLStmt = ("true").equals(ElementParameterParser.getValue(node,"__ENABLE_SQL_STMT__"));
+
+final String conn;
+INode connNode = NodeUtil.getNodeByUniqueName(node.getProcess(), connection);
+if((connNode!=null) && "tSnowflakeConnection".equals(connNode.getComponent().getName())){
+   conn = connection + "_connection";
+}else{
+   conn = "conn_" + connection;
+}
+
+String query = "SELECT COUNT(*) FROM ";
+%>
+
+<%
+if(isEnableSQLStmt) {
+    %>
+    String sqlStr_<%=cid%> = <%=ElementParameterParser.getValue(node,"__SQL_STMT__")%>;
+    <%
+} else {
+    if(isEnableWhereClause) {
+        %>
+        String sqlStr_<%=cid%> = "<%=query%>" + <%=table%> + " " + <%=ElementParameterParser.getValue(node,"__WHERE_CLAUSE__")%>;
+        <%
+    } else {
+        %>
+        String sqlStr_<%=cid%> = "<%=query%>" + <%=table%>;
+        <%
+    }
+}
+%>
+
+<%
+// Talaxie: a clear error when the connection is missing or is not a JDBC connection (it was a NullPointerException).
+String noConnection = ("").equals(connection) ? "no connection component is chosen in the Component List" : "no database connection is opened by " + connection;
+%>
+Object connectionObject_<%=cid%> = globalMap.get("<%=conn%>");
+if (connectionObject_<%=cid%> == null) {
+	throw new RuntimeException("<%=cid%>: <%=noConnection%>.");
+}
+if (!(connectionObject_<%=cid%> instanceof java.sql.Connection)) {
+	throw new RuntimeException("<%=cid%>: <%=connection%> does not open a database connection (java.sql.Connection) but a " + connectionObject_<%=cid%>.getClass().getName() + ".");
+}
+java.sql.Connection connection_<%=cid%> = (java.sql.Connection) connectionObject_<%=cid%>;
+int count_<%=cid%> = 0;
+int rowCount_<%=cid%>=0;
+while (true) {
+    <%
+    if(!("").equals(max)) {
+        %>
+        if(<%=max%> == count_<%=cid%>) {
+        	break;
+        }
+        <%
+    }
+    // Talaxie: the result and the statement are closed at each query, before the commit (with SQLite, an open
+    // result kept the reading open: the writes of other connections failed or were never seen); a query
+    // without row counts 0; the commit is only done when the connection is not in auto-commit.
+    %>
+    rowCount_<%=cid%> = 0;
+    java.sql.Statement statement_<%=cid%> = connection_<%=cid%>.createStatement();
+    try {
+        if (statement_<%=cid%>.execute(sqlStr_<%=cid%>)) {
+            java.sql.ResultSet set_<%=cid%> = statement_<%=cid%>.getResultSet();
+            try {
+                if (set_<%=cid%>.next()) {
+                    rowCount_<%=cid%> = set_<%=cid%>.getInt(1);
+                }
+            } finally {
+                set_<%=cid%>.close();
+            }
+        }
+    } finally {
+        statement_<%=cid%>.close();
+    }
+    if (!connection_<%=cid%>.getAutoCommit()) {
+        connection_<%=cid%>.commit();
+    }
+    globalMap.put("<%=cid%>_ROW_COUNT", rowCount_<%=cid%>);
+    
+    count_<%=cid%>++;
+	globalMap.put("<%=cid%>_CURRENT_ITERATION", count_<%=cid%>);
+                
+    if (!(rowCount_<%=cid%><%=operator%><%=value%>)) {
+    	<%/* Talaxie: wait in parentheses, as a long (1+1 gave 1001 ms, 0.5 did not compile). */%>
+    	Thread.currentThread().sleep((long) ((<%=ElementParameterParser.getValue(node, "__WAIT__")%>) * 1000));
+        continue;
+    }

@@ -1,0 +1,75 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Azure Storage</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="azurestorage"/>
+    <PARAMETER NAME="accountName" FIELD="TEXT" NUM_ROW="1">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="authenticationType" FIELD="CLOSED_LIST" NUM_ROW="3" GENERIC_AFTER="true">
+      <DEFAULT>BASIC</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="ACTIVE_DIRECTORY_CLIENT_CREDENTIAL" VALUE="ACTIVE_DIRECTORY_CLIENT_CREDENTIAL"/>
+        <ITEM NAME="MANAGED_IDENTITIES" VALUE="MANAGED_IDENTITIES"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="region" FIELD="CLOSED_LIST" NUM_ROW="6" SHOW_IF="((authenticationType == 'BASIC' and useSharedAccessSignature == 'false') or authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL')" GENERIC_AFTER="true">
+      <DEFAULT>AZURE_CLOUD</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="AZURE_CLOUD" VALUE="AZURE_CLOUD"/>
+        <ITEM NAME="AZURE_CHINA_CLOUD" VALUE="AZURE_CHINA_CLOUD"/>
+        <ITEM NAME="AZURE_GERMAN_CLOUD" VALUE="AZURE_GERMAN_CLOUD"/>
+        <ITEM NAME="AZURE_US_GOVERNMENT" VALUE="AZURE_US_GOVERNMENT"/>
+        <ITEM NAME="CUSTOM" VALUE="CUSTOM"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="customEndpoint" FIELD="TEXT" NUM_ROW="10" SHOW_IF="((authenticationType == 'BASIC' and (region == 'CUSTOM' and useSharedAccessSignature == 'false')) or (authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL' and region == 'CUSTOM'))">
+      <DEFAULT>&quot;core.windows.net&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="authorityHost" FIELD="TEXT" NUM_ROW="10" SHOW_IF="(authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL' and region == 'CUSTOM')">
+      <DEFAULT>&quot;https://login.microsoftonline.com/&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="accountKey" FIELD="PASSWORD" NUM_ROW="15" SHOW_IF="(authenticationType == 'BASIC' and useSharedAccessSignature == 'false')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="protocol" FIELD="CLOSED_LIST" NUM_ROW="21" SHOW_IF="(authenticationType == 'BASIC' and useSharedAccessSignature == 'false')">
+      <DEFAULT>HTTPS</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="HTTP" VALUE="HTTP"/>
+        <ITEM NAME="HTTPS" VALUE="HTTPS"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="useSharedAccessSignature" FIELD="CHECK" NUM_ROW="28" SHOW_IF="authenticationType == 'BASIC'" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sharedAccessSignature" FIELD="TEXT" NUM_ROW="36" SHOW_IF="(authenticationType == 'BASIC' and useSharedAccessSignature == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="tenantId" FIELD="TEXT" NUM_ROW="45" SHOW_IF="authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientId" FIELD="TEXT" NUM_ROW="55" SHOW_IF="authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientSecret" FIELD="PASSWORD" NUM_ROW="55" SHOW_IF="authenticationType == 'ACTIVE_DIRECTORY_CLIENT_CREDENTIAL'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+  </RETURNS>
+</COMPONENT>

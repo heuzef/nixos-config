@@ -1,0 +1,140 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Business/Salesforce</FAMILY>
+    <FAMILY>Cloud/Salesforce</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="salesforce"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tSalesforceConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.loginType" FIELD="CLOSED_LIST" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>Basic</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="Basic" VALUE="Basic"/>
+        <ITEM NAME="OAuth" VALUE="OAuth"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2FlowType" FIELD="CLOSED_LIST" NUM_ROW="5" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')" GENERIC_AFTER="true">
+      <DEFAULT>JWT_Flow</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="JWT_Flow" VALUE="JWT_Flow"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.issuer" FIELD="TEXT" NUM_ROW="8" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.subject" FIELD="TEXT" NUM_ROW="12" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.audience" FIELD="TEXT" NUM_ROW="17" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;https://login.salesforce.com&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.expirationTime" FIELD="TEXT" NUM_ROW="23" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.keyStore" FIELD="FILE" NUM_ROW="30" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.keyStorePassword" FIELD="PASSWORD" NUM_ROW="38" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth2JwtFlow.certificateAlias" FIELD="TEXT" NUM_ROW="38" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth.clientId" FIELD="TEXT" NUM_ROW="42" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth.clientSecret" FIELD="TEXT" NUM_ROW="42" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth.callbackHost" FIELD="TEXT" NUM_ROW="47" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth.callbackPort" FIELD="TEXT" NUM_ROW="47" SHOW="false">
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauth.tokenFile" FIELD="FILE" NUM_ROW="53" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.userId" FIELD="TEXT" NUM_ROW="58" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'Basic')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.password" FIELD="PASSWORD" NUM_ROW="64" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'Basic')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.securityKey" FIELD="PASSWORD" NUM_ROW="64" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'Basic')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslProperties.mutualAuth" FIELD="CHECK" NUM_ROW="70" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslProperties.keyStorePath" FIELD="FILE" NUM_ROW="78" SHOW_IF="(connection.referencedComponent == '' and (connection.loginType == 'Basic' and connection.sslProperties.mutualAuth == 'true'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslProperties.keyStorePwd" FIELD="PASSWORD" NUM_ROW="87" SHOW_IF="(connection.referencedComponent == '' and (connection.loginType == 'Basic' and connection.sslProperties.mutualAuth == 'true'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schema.schema" FIELD="SCHEMA_TYPE" NUM_ROW="90" CONTEXT="MAIN">
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.endpoint" FIELD="TEXT" NUM_ROW="2" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;https://login.salesforce.com/services/Soap/u/57.0&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.apiVersion" FIELD="TEXT" NUM_ROW="2" SHOW_IF="(connection.referencedComponent == '' and connection.loginType == 'OAuth')">
+      <DEFAULT>&quot;57.0&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.bulkConnection" FIELD="CHECK" NUM_ROW="5" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.reuseSession" FIELD="CHECK" NUM_ROW="9" SHOW_IF="(connection.referencedComponent == '' and (connection.loginType == 'Basic' and connection.bulkConnection == 'false'))" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sessionDirectory" FIELD="DIRECTORY" NUM_ROW="14" SHOW_IF="(connection.referencedComponent == '' and (connection.loginType == 'Basic' and (connection.bulkConnection == 'false' and connection.reuseSession == 'true')))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.needCompression" FIELD="CHECK" NUM_ROW="20" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.httpTraceMessage" FIELD="CHECK" NUM_ROW="27" SHOW="false">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.httpChunked" FIELD="CHECK" NUM_ROW="35" SHOW_IF="(connection.referencedComponent == '' and connection.bulkConnection == 'false')">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientId" FIELD="TEXT" NUM_ROW="44" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.timeout" FIELD="TEXT" NUM_ROW="54" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>60000</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxy.useProxy" FIELD="CHECK" NUM_ROW="65" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxy.host" FIELD="TEXT" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.proxy.useProxy == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxy.port" FIELD="TEXT" NUM_ROW="90" SHOW_IF="(connection.referencedComponent == '' and connection.proxy.useProxy == 'true')">
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxy.userPassword.userId" FIELD="TEXT" NUM_ROW="95" SHOW_IF="(connection.referencedComponent == '' and connection.proxy.useProxy == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxy.userPassword.password" FIELD="PASSWORD" NUM_ROW="101" SHOW_IF="(connection.referencedComponent == '' and connection.proxy.useProxy == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

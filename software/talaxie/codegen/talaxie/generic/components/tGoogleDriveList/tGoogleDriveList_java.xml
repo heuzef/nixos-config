@@ -1,0 +1,133 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Google Drive</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="GoogleDrive"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tGoogleDriveConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.applicationName" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oAuthMethod" FIELD="CLOSED_LIST" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>InstalledApplicationWithIdAndSecret</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="InstalledApplicationWithIdAndSecret" VALUE="InstalledApplicationWithIdAndSecret"/>
+        <ITEM NAME="InstalledApplicationWithJSON" VALUE="InstalledApplicationWithJSON"/>
+        <ITEM NAME="ServiceAccount" VALUE="ServiceAccount"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.accessToken" FIELD="TEXT" NUM_ROW="14" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientId" FIELD="TEXT" NUM_ROW="20" SHOW_IF="(connection.referencedComponent == '' and connection.oAuthMethod == 'InstalledApplicationWithIdAndSecret')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientSecret" FIELD="PASSWORD" NUM_ROW="20" SHOW_IF="(connection.referencedComponent == '' and connection.oAuthMethod == 'InstalledApplicationWithIdAndSecret')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientSecretFile" FIELD="FILE" NUM_ROW="27" SHOW_IF="(connection.referencedComponent == '' and connection.oAuthMethod == 'InstalledApplicationWithJSON')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.serviceAccountFile" FIELD="FILE" NUM_ROW="35" SHOW_IF="(connection.referencedComponent == '' and connection.oAuthMethod == 'ServiceAccount')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.useProxy" FIELD="CHECK" NUM_ROW="44" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxyHost" FIELD="TEXT" NUM_ROW="54" SHOW_IF="(connection.referencedComponent == '' and connection.useProxy == 'true')">
+      <DEFAULT>&quot;127.0.0.1&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.proxyPort" FIELD="TEXT" NUM_ROW="54" SHOW_IF="(connection.referencedComponent == '' and connection.useProxy == 'true')">
+      <DEFAULT>8087</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.useSSL" FIELD="CHECK" NUM_ROW="65" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslAlgorithm" FIELD="TEXT" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.useSSL == 'true')">
+      <DEFAULT>&quot;SSL&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslTrustStore" FIELD="FILE" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.useSSL == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.sslTrustStorePassword" FIELD="PASSWORD" NUM_ROW="77" SHOW_IF="(connection.referencedComponent == '' and connection.useSSL == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="folder" FIELD="TEXT" NUM_ROW="79" SHOW_IF="useQuery == 'false'">
+      <DEFAULT>&quot;root&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="folderAccessMethod" FIELD="CLOSED_LIST" NUM_ROW="79" SHOW_IF="useQuery == 'false'">
+      <DEFAULT>Name</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="Name" VALUE="Name"/>
+        <ITEM NAME="Id" VALUE="Id"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="listMode" FIELD="CLOSED_LIST" NUM_ROW="82">
+      <DEFAULT>Files</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="Files" VALUE="Files"/>
+        <ITEM NAME="Directories" VALUE="Directories"/>
+        <ITEM NAME="Both" VALUE="Both"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="includeSubDirectories" FIELD="CHECK" NUM_ROW="86" SHOW_IF="useQuery == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaMain.schema" FIELD="SCHEMA_TYPE" NUM_ROW="92" CONTEXT="MAIN">
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.datastorePath" FIELD="DIRECTORY" NUM_ROW="3" SHOW_IF="(connection.referencedComponent == '' and connection.oAuthMethod != 'ServiceAccount')">
+      <DEFAULT>&quot;C:/Users/User/.credentials/talend-googledrive&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.readTimeout" FIELD="TEXT" NUM_ROW="7" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>30</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useQuery" FIELD="CHECK" NUM_ROW="10" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="query" FIELD="TEXT" NUM_ROW="14" SHOW_IF="useQuery == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="includeSharedItems" FIELD="CHECK" NUM_ROW="19" SHOW_IF="useQuery == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="includeTrashedFiles" FIELD="CHECK" NUM_ROW="25" SHOW_IF="useQuery == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="includeSharedDrives" FIELD="CHECK" NUM_ROW="32" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="corpora" FIELD="CLOSED_LIST" NUM_ROW="40" SHOW_IF="includeSharedDrives == 'true'" GENERIC_AFTER="true">
+      <DEFAULT>USER</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="USER" VALUE="USER"/>
+        <ITEM NAME="DRIVE" VALUE="DRIVE"/>
+        <ITEM NAME="DOMAIN" VALUE="DOMAIN"/>
+        <ITEM NAME="ALL_DRIVES" VALUE="ALL_DRIVES"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="driveId" FIELD="TEXT" NUM_ROW="40" SHOW_IF="(includeSharedDrives == 'true' and corpora == 'DRIVE')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="pageSize" FIELD="TEXT" NUM_ROW="49">
+      <DEFAULT>1000</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+  </RETURNS>
+</COMPONENT>

@@ -1,0 +1,87 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="false" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="true"/>
+  <FAMILIES>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR NAME="REJECT" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW" LINE_STYLE="2" COLOR="FF0000"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="0"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tNetSuiteLegacyConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.endpoint" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;https://webservices.netsuite.com/services/NetSuitePort_2019_2&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.apiVersion" FIELD="CLOSED_LIST" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>2019.2</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="2019.2" VALUE="2019.2"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.email" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;youremail@yourcompany.com&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.password" FIELD="PASSWORD" NUM_ROW="14" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.role" FIELD="TEXT" NUM_ROW="20" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>3</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.account" FIELD="TEXT" NUM_ROW="27" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.applicationId" FIELD="TEXT" NUM_ROW="35" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="module.moduleName" FIELD="TEXT" NUM_ROW="38" GENERIC_CHOICES="true" GENERIC_AFTER="true">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="module.main.schema" FIELD="SCHEMA_TYPE" NUM_ROW="41" CONTEXT="FLOW" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="module.action" FIELD="CLOSED_LIST" NUM_ROW="46" GENERIC_AFTER="true">
+      <DEFAULT>ADD</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="ADD" VALUE="ADD"/>
+        <ITEM NAME="UPDATE" VALUE="UPDATE"/>
+        <ITEM NAME="UPSERT" VALUE="UPSERT"/>
+        <ITEM NAME="DELETE" VALUE="DELETE"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="module.syncOutgoingSchema" FIELD="GENERIC_BUTTON" NUM_ROW="52" GENERIC_VALIDATE="true">
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="55">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="module.flowSchema.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="MAIN"/>
+    <PARAMETER NAME="module.rejectSchema.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="REJECT"/>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="module.connection.customizationEnabled" FIELD="CHECK" NUM_ROW="2" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="module.connection.useRequestLevelCredentials" FIELD="CHECK" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="module.useNativeUpsert" FIELD="CHECK" NUM_ROW="8" SHOW_IF="module.action == 'UPSERT'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="batchSize" FIELD="TEXT" NUM_ROW="10">
+      <DEFAULT>100</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_SUCCESS" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_REJECT" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="CURRENT_INTERNALID" TYPE="id_String" AVAILABILITY="FLOW"/>
+  </RETURNS>
+</COMPONENT>

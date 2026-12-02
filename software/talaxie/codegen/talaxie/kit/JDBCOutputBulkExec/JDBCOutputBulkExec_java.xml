@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COMPONENT>
+  <HEADER PLATEFORM="ALL" SERIAL="" VERSION="1" STATUS="ALPHA" COMPATIBILITY="ALL" AUTHOR="newjdbc" RELEASE_DATE="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="true" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false" KIT_TYPE="processor" KIT_FAMILY="JDBC" KIT_NAME="OutputBulkExec" KIT_PLUGIN="newjdbc">
+    <SIGNATURE/>
+  </HEADER>
+  <FAMILIES>
+    <FAMILY>Databases/DB Specifics/JDBC</FAMILY>
+  </FAMILIES>
+  <DOCUMENTATION><URL/></DOCUMENTATION>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="1"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="1" MAX_INPUT="0"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="USE_EXISTING_CONNECTION" FIELD="CHECK" NUM_ROW="1">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="CONNECTION" FIELD="COMPONENT_LIST" FILTER="JDBCConnection" NUM_ROW="1" REQUIRED="true" SHOW_IF="USE_EXISTING_CONNECTION == 'true'"/>
+    <PARAMETER NAME="configuration.dataSet.schema" KIT="true" FIELD="SCHEMA_TYPE" NUM_ROW="2">
+      <ITEMS>
+        <ITEM NAME="configuration.dataSet.schema[].comment" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].defaultValue" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].key" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].label" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].length" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].nullable" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].originalDbColumnName" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].pattern" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].precision" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].talendType" FIELD="TEXT" VALUE=""/>
+        <ITEM NAME="configuration.dataSet.schema[].type" FIELD="TEXT" VALUE=""/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.enableDBType" KIT="true" FIELD="CHECK" NUM_ROW="3" SHOW_IF="USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.dbType" KIT="true" FIELD="TEXT" NUM_ROW="4" SHOW_IF="(configuration.dataSet.dataStore.enableDBType == 'true') and USE_EXISTING_CONNECTION == 'false'" KIT_ACTION_TYPE="dynamic_values" KIT_ACTION="ACTION_LIST_SUPPORTED_DB" KIT_ACTION_PARAMS="">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.handler" KIT="true" FIELD="TEXT" NUM_ROW="4" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Aurora' or configuration.dataSet.dataStore.dbType == 'SingleStore')) and USE_EXISTING_CONNECTION == 'false'" KIT_ACTION_TYPE="suggestions" KIT_ACTION="ACTION_LIST_HANDLERS_DB" KIT_ACTION_PARAMS="dbType=configuration.dataSet.dataStore.dbType">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.setRawUrl" KIT="true" FIELD="CHECK" NUM_ROW="5" SHOW_IF="(configuration.dataSet.dataStore.enableDBType == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.jdbcUrl" KIT="true" FIELD="TEXT" NUM_ROW="6" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;jdbc:&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.host" KIT="true" FIELD="TEXT" NUM_ROW="7" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'false') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.port" KIT="true" FIELD="TEXT" NUM_ROW="8" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'false') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>80</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.database" KIT="true" FIELD="TEXT" NUM_ROW="9" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'false') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.parameters" KIT="true" FIELD="TABLE" NUM_ROW="10" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'false') and USE_EXISTING_CONNECTION == 'false'" NB_LINES="3">
+      <ITEMS>
+        <ITEM NAME="configuration.dataSet.dataStore.parameters[].key" FIELD="TEXT" VALUE="&quot;&quot;"/>
+        <ITEM NAME="configuration.dataSet.dataStore.parameters[].value" FIELD="TEXT" VALUE="&quot;&quot;"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.jdbcDriver" KIT="true" FIELD="TABLE" NUM_ROW="11" SHOW_IF="USE_EXISTING_CONNECTION == 'false'" NB_LINES="3">
+      <ITEMS>
+        <ITEM NAME="configuration.dataSet.dataStore.jdbcDriver[].path" FIELD="TEXT" VALUE="&quot;&quot;"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.jdbcClass" KIT="true" FIELD="TEXT" NUM_ROW="12" SHOW_IF="USE_EXISTING_CONNECTION == 'false'" KIT_ACTION_TYPE="suggestions" KIT_ACTION="GUESS_DRIVER_CLASS" KIT_ACTION_PARAMS="driverJars=configuration.dataSet.dataStore.jdbcDriver">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.userId" KIT="true" FIELD="TEXT" NUM_ROW="13" SHOW_IF="((configuration.dataSet.dataStore.dbType != 'Snowflake' or configuration.dataSet.dataStore.authenticationType != 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.password" KIT="true" FIELD="PASSWORD" NUM_ROW="14" SHOW_IF="((configuration.dataSet.dataStore.dbType != 'Snowflake' or configuration.dataSet.dataStore.authenticationType == 'BASIC')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.useSharedDBConnection" KIT="true" FIELD="CHECK" NUM_ROW="15" SHOW_IF="USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.sharedDBConnectionName" KIT="true" FIELD="TEXT" NUM_ROW="16" SHOW_IF="(configuration.dataSet.dataStore.useSharedDBConnection == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.useDataSource" KIT="true" FIELD="CHECK" NUM_ROW="17" SHOW_IF="USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.dataSourceAlias" KIT="true" FIELD="TEXT" NUM_ROW="18" SHOW_IF="(configuration.dataSet.dataStore.useDataSource == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.dbMapping" KIT="true" FIELD="TEXT" NUM_ROW="19" SHOW_IF="USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.authenticationType" KIT="true" FIELD="CLOSED_LIST" NUM_ROW="20" SHOW_IF="(configuration.dataSet.dataStore.dbType == 'Snowflake') and USE_EXISTING_CONNECTION == 'false'">
+      <ITEMS DEFAULT="BASIC">
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="KEY_PAIR" VALUE="KEY_PAIR"/>
+        <ITEM NAME="OAUTH" VALUE="OAUTH"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.privateKey" KIT="true" FIELD="PASSWORD" NUM_ROW="21" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'KEY_PAIR')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.privateKeyPassword" KIT="true" FIELD="PASSWORD" NUM_ROW="22" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'KEY_PAIR')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.oauthTokenEndpoint" KIT="true" FIELD="TEXT" NUM_ROW="23" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.clientId" KIT="true" FIELD="TEXT" NUM_ROW="24" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.clientSecret" KIT="true" FIELD="PASSWORD" NUM_ROW="25" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.grantType" KIT="true" FIELD="CLOSED_LIST" NUM_ROW="26" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <ITEMS DEFAULT="CLIENT_CREDENTIALS">
+        <ITEM NAME="CLIENT_CREDENTIALS" VALUE="CLIENT_CREDENTIALS"/>
+        <ITEM NAME="PASSWORD" VALUE="PASSWORD"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.oauthUsername" KIT="true" FIELD="TEXT" NUM_ROW="27" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH' and configuration.dataSet.dataStore.grantType == 'PASSWORD')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.oauthPassword" KIT="true" FIELD="PASSWORD" NUM_ROW="28" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH' and configuration.dataSet.dataStore.grantType == 'PASSWORD')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.scope" KIT="true" FIELD="TEXT" NUM_ROW="29" SHOW_IF="((configuration.dataSet.dataStore.dbType == 'Snowflake' and configuration.dataSet.dataStore.authenticationType == 'OAUTH')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.tableName" KIT="true" FIELD="TEXT" NUM_ROW="30" KIT_ACTION_TYPE="suggestions" KIT_ACTION="FETCH_TABLES" KIT_ACTION_PARAMS="dataStore=configuration.dataSet.dataStore">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.bulkFile" KIT="true" FIELD="FILE" NUM_ROW="31">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.append" KIT="true" FIELD="CHECK" NUM_ROW="32">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.$healthcheck" FIELD="TACOKIT_BUTTON" NUM_ROW="33" KIT_ACTION_TYPE="healthcheck" KIT_ACTION="CheckConnection" KIT_ACTION_PARAMS="dataStore=configuration.dataSet.dataStore"/>
+    <PARAMETER NAME="TACOKIT_COMPONENT_ID" FIELD="TECHNICAL" SHOW="false" NUM_ROW="34"><DEFAULT>bmV3amRiYyNKREJDI091dHB1dEJ1bGtFeGVj</DEFAULT></PARAMETER>
+    <PARAMETER NAME="DATASTORE_PATH" FIELD="TECHNICAL" SHOW="false" NUM_ROW="35"><DEFAULT>configuration.dataSet.dataStore</DEFAULT></PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.__version" KIT="true" FIELD="TECHNICAL" SHOW="false" NUM_ROW="36"><DEFAULT>-1</DEFAULT></PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.__version" KIT="true" FIELD="TECHNICAL" SHOW="false" NUM_ROW="37"><DEFAULT>-1</DEFAULT></PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="configuration.dataSet.dataStore.useAutoCommit" KIT="true" FIELD="CHECK" NUM_ROW="1" SHOW_IF="USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.autoCommit" KIT="true" FIELD="CHECK" NUM_ROW="2" SHOW_IF="(configuration.dataSet.dataStore.useAutoCommit == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.defineProtocol" KIT="true" FIELD="CHECK" NUM_ROW="3" SHOW_IF="(configuration.dataSet.dataStore.setRawUrl == 'false') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.protocol" KIT="true" FIELD="TEXT" NUM_ROW="3" SHOW_IF="((configuration.dataSet.dataStore.setRawUrl == 'false' and configuration.dataSet.dataStore.defineProtocol == 'true')) and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.connectionTimeOut" KIT="true" FIELD="TEXT" NUM_ROW="4" SHOW_IF="(configuration.dataSet.dataStore.enableDBType == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>30</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSet.dataStore.connectionValidationTimeOut" KIT="true" FIELD="TEXT" NUM_ROW="5" SHOW_IF="(configuration.dataSet.dataStore.enableDBType == 'true') and USE_EXISTING_CONNECTION == 'false'">
+      <DEFAULT>10</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.rowSeparator" KIT="true" FIELD="TEXT" NUM_ROW="6">
+      <DEFAULT>\n</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.fieldSeparator" KIT="true" FIELD="TEXT" NUM_ROW="7">
+      <DEFAULT>&quot;;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.setTextEnclosure" KIT="true" FIELD="CHECK" NUM_ROW="8">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.textEnclosure" KIT="true" FIELD="TEXT" NUM_ROW="9" SHOW_IF="configuration.bulkCommonConfig.setTextEnclosure == 'true'">
+      <DEFAULT>&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.setNullValue" KIT="true" FIELD="CHECK" NUM_ROW="10">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.bulkCommonConfig.nullValue" KIT="true" FIELD="TEXT" NUM_ROW="11" SHOW_IF="configuration.bulkCommonConfig.setNullValue == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION>
+    <IMPORTS>
+      <IMPORT NAME="component-api" MODULE="component-api-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-api/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-spi" MODULE="component-spi-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-spi/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-impl" MODULE="component-runtime-impl-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-impl/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-manager" MODULE="component-runtime-manager-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-manager/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-di" MODULE="component-runtime-di-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-di/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-design-extension" MODULE="component-runtime-design-extension-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-design-extension/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="container-core" MODULE="container-core-1.62.1.jar" MVN="mvn:org.talend.sdk.component/container-core/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-annotation_1.3_spec" MODULE="geronimo-annotation_1.3_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-annotation_1.3_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-json_1.1_spec" MODULE="geronimo-json_1.1_spec-1.3.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-json_1.1_spec/1.3" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-jsonb_1.0_spec" MODULE="geronimo-jsonb_1.0_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-jsonb_1.0_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-jsonb" MODULE="johnzon-jsonb-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-jsonb/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-mapper" MODULE="johnzon-mapper-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-mapper/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-core" MODULE="johnzon-core-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-core/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-finder-shaded" MODULE="xbean-finder-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-finder-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-reflect" MODULE="xbean-reflect-4.20.jar" MVN="mvn:org.apache.xbean/xbean-reflect/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-asm9-shaded" MODULE="xbean-asm9-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-asm9-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="rhino" MODULE="rhino-1.7.14.jar" MVN="mvn:org.mozilla/rhino/1.7.14" REQUIRED="true"/>
+      <IMPORT NAME="HikariCP" MODULE="HikariCP-3.4.2-talend20200325.jar" MVN="mvn:com.zaxxer/HikariCP/3.4.2-talend20200325" REQUIRED="true"/>
+      <IMPORT NAME="commons-codec" MODULE="commons-codec-1.14.jar" MVN="mvn:commons-codec/commons-codec/1.14" REQUIRED="true"/>
+      <IMPORT NAME="talendcsv" MODULE="talendcsv-1.1.0.jar" MVN="mvn:org.talend.components/talendcsv/1.1.0" REQUIRED="true"/>
+      <IMPORT NAME="bcmail-jdk15on" MODULE="bcmail-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcmail-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcutil-jdk15on" MODULE="bcutil-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcutil-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcpkix-jdk15on" MODULE="bcpkix-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcpkix-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcprov-jdk15on" MODULE="bcprov-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcprov-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="newjdbc" MODULE="newjdbc-1.53.0-SNAPSHOT.jar" MVN="mvn:org.talend.components/newjdbc/1.53.0-SNAPSHOT" REQUIRED="true"/>
+    </IMPORTS>
+  </CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="ERROR_MESSAGE" TYPE="id_String" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

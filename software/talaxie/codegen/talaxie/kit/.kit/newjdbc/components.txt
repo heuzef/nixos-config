@@ -1,0 +1,11 @@
+JDBCInput
+JDBCCommit
+JDBCOutput
+JDBCRollback
+JDBCRow
+JDBCSP
+JDBCOutputBulkExec
+JDBCOutputBulk
+JDBCBulkExec
+JDBCConnection
+JDBCClose

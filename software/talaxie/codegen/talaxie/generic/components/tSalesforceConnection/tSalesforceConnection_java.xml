@@ -1,0 +1,133 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Business/Salesforce</FAMILY>
+    <FAMILY>Cloud/Salesforce</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="salesforce"/>
+    <PARAMETER NAME="loginType" FIELD="CLOSED_LIST" NUM_ROW="1" GENERIC_AFTER="true">
+      <DEFAULT>Basic</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="Basic" VALUE="Basic"/>
+        <ITEM NAME="OAuth" VALUE="OAuth"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2FlowType" FIELD="CLOSED_LIST" NUM_ROW="1" SHOW_IF="loginType == 'OAuth'" GENERIC_AFTER="true">
+      <DEFAULT>JWT_Flow</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="JWT_Flow" VALUE="JWT_Flow"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.issuer" FIELD="TEXT" NUM_ROW="4" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.subject" FIELD="TEXT" NUM_ROW="8" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.audience" FIELD="TEXT" NUM_ROW="13" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;https://login.salesforce.com&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.expirationTime" FIELD="TEXT" NUM_ROW="19" SHOW_IF="loginType == 'OAuth'">
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.keyStore" FIELD="FILE" NUM_ROW="26" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.keyStorePassword" FIELD="PASSWORD" NUM_ROW="34" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth2JwtFlow.certificateAlias" FIELD="TEXT" NUM_ROW="34" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth.clientId" FIELD="TEXT" NUM_ROW="38" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth.clientSecret" FIELD="TEXT" NUM_ROW="38" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth.callbackHost" FIELD="TEXT" NUM_ROW="43" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauth.callbackPort" FIELD="TEXT" NUM_ROW="43" SHOW="false">
+    </PARAMETER>
+    <PARAMETER NAME="oauth.tokenFile" FIELD="FILE" NUM_ROW="49" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="userPassword.userId" FIELD="TEXT" NUM_ROW="54" SHOW_IF="loginType == 'Basic'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="userPassword.password" FIELD="PASSWORD" NUM_ROW="60" SHOW_IF="loginType == 'Basic'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="userPassword.securityKey" FIELD="PASSWORD" NUM_ROW="60" SHOW_IF="loginType == 'Basic'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslProperties.mutualAuth" FIELD="CHECK" NUM_ROW="66" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslProperties.keyStorePath" FIELD="FILE" NUM_ROW="74" SHOW_IF="(loginType == 'Basic' and sslProperties.mutualAuth == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslProperties.keyStorePwd" FIELD="PASSWORD" NUM_ROW="83" SHOW_IF="(loginType == 'Basic' and sslProperties.mutualAuth == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="endpoint" FIELD="TEXT" NUM_ROW="1">
+      <DEFAULT>&quot;https://login.salesforce.com/services/Soap/u/57.0&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="apiVersion" FIELD="TEXT" NUM_ROW="1" SHOW_IF="loginType == 'OAuth'">
+      <DEFAULT>&quot;57.0&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="bulkConnection" FIELD="CHECK" NUM_ROW="3" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="reuseSession" FIELD="CHECK" NUM_ROW="6" SHOW_IF="(loginType == 'Basic' and bulkConnection == 'false')" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sessionDirectory" FIELD="DIRECTORY" NUM_ROW="10" SHOW_IF="(loginType == 'Basic' and (bulkConnection == 'false' and reuseSession == 'true'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="needCompression" FIELD="CHECK" NUM_ROW="15">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="httpTraceMessage" FIELD="CHECK" NUM_ROW="21" SHOW_IF="bulkConnection == 'true'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="httpChunked" FIELD="CHECK" NUM_ROW="28" SHOW_IF="bulkConnection == 'false'">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientId" FIELD="TEXT" NUM_ROW="36">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="timeout" FIELD="TEXT" NUM_ROW="45">
+      <DEFAULT>60000</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxy.useProxy" FIELD="CHECK" NUM_ROW="56" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxy.host" FIELD="TEXT" NUM_ROW="68" SHOW_IF="proxy.useProxy == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxy.port" FIELD="TEXT" NUM_ROW="81" SHOW_IF="proxy.useProxy == 'true'">
+    </PARAMETER>
+    <PARAMETER NAME="proxy.userPassword.userId" FIELD="TEXT" NUM_ROW="86" SHOW_IF="proxy.useProxy == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxy.userPassword.password" FIELD="PASSWORD" NUM_ROW="92" SHOW_IF="proxy.useProxy == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+  </RETURNS>
+</COMPONENT>

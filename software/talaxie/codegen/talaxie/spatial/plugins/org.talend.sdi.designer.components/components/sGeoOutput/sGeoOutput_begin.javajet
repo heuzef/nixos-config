@@ -1,0 +1,368 @@
+<%@ jet 
+imports="
+    org.talend.core.model.process.INode 
+    org.talend.core.model.process.ElementParameterParser
+    org.talend.core.model.metadata.IMetadataTable
+    org.talend.core.model.metadata.IMetadataColumn
+    org.talend.designer.codegen.config.CodeGeneratorArgument
+    java.util.List
+    org.talend.core.model.metadata.types.JavaTypesManager
+    org.talend.core.model.metadata.types.JavaType
+" 
+%>
+
+<%
+CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+INode node = (INode)codeGenArgument.getArgument();
+
+List<IMetadataTable> metadatas = node.getMetadataList();
+if ((metadatas!=null)&&(metadatas.size()>0)) {
+    IMetadataTable metadata = metadatas.get(0);
+    if (metadata!=null) {
+        String cid = node.getUniqueName();
+
+        String filename = ElementParameterParser.getValue(node, "__FILENAME__"); 
+        String geometry = ElementParameterParser.getValue(node,"__GEOMETRY_TYPE__");
+        String formatType = ElementParameterParser.getValue(node,"__FORMAT_TYPE__");
+        String namespace = ElementParameterParser.getValue(node,"__NS_URL__");      
+        String dbHost = ElementParameterParser.getValue(node,"__DB_HOST__");
+        String dbPort = ElementParameterParser.getValue(node,"__DB_PORT__");
+        String dbUser = ElementParameterParser.getValue(node,"__DB_USER__");
+        String dbPasswd = ElementParameterParser.getValue(node,"__DB_PASSWD__");
+        String dbName = ElementParameterParser.getValue(node,"__DB_NAME__");
+        String dbSchema = ElementParameterParser.getValue(node,"__DB_SCHEMA__");
+        String dbTable = ElementParameterParser.getValue(node,"__DB_TABLE__");
+        String dbCol = ElementParameterParser.getValue(node,"__DB_COL__");
+        String md = ElementParameterParser.getValue(node,"__MD__");
+        String mdTpl = ElementParameterParser.getValue(node,"__MDTPL__");
+        String mdTitle = ElementParameterParser.getValue(node,"__MDTITLE__");
+        String mdAbstract = ElementParameterParser.getValue(node,"__MDABSTRACT__");
+        String mdPurpose = ElementParameterParser.getValue(node,"__MDPURPOSE__");
+        String mdTopicCategory = ElementParameterParser.getValue(node,"__MDTOPICCATEGORY__");
+        String targetCRS = ElementParameterParser.getValue(node,"__CRS__");
+        String forceCRS = ElementParameterParser.getValue(node,"__FORCE_CRS__");
+        String append = ElementParameterParser.getValue(node,"__APPEND__");
+        String logLevel = ElementParameterParser.getValue(node,"__LOG_LEVEL__");
+        String charset = ElementParameterParser.getValue(node,"__CHARSET__");
+        // Jobs d'avant GeoTools 35 : classes JTS sous com.vividsolutions.
+        geometry = geometry.replace("com.vividsolutions.jts", "org.locationtech.jts");
+        // Nom d'un item (« POINT », « GEOMETRY » : valeur par défaut d'un composant neuf) au lieu de sa classe.
+        String[][] geometryNames = { { "POINT", "Point" }, { "LINESTRING", "LineString" }, { "POLYGON", "Polygon" },
+            { "MULTIPOINT", "MultiPoint" }, { "MULTILINESTRING", "MultiLineString" }, { "MULTIPOLYGON", "MultiPolygon" },
+            { "GEOMETRY", "Geometry" } };
+        for (String[] geometryName : geometryNames) {
+            if (geometry.equals(geometryName[0])) {
+                geometry = "org.locationtech.jts.geom." + geometryName[1];
+            }
+        }
+        // Niveau des journaux de GeoTools (java.util.logging, son journal par défaut) ; les
+        // valeurs du paramètre sont des niveaux log4j (org.apache.log4j.Level.ERROR).
+        String julLevel = logLevel.contains("TRACE") ? "FINEST" : logLevel.contains("DEBUG") ? "FINE"
+            : logLevel.contains("INFO") ? "INFO" : logLevel.contains("WARN") ? "WARNING" : "SEVERE";
+%>
+        /* initialize feature count */
+        int nbFeature_<%=cid %> = 0;
+        String geometryType_<%=cid %> = "<%= geometry%>".split("\\.")[4];
+
+       	/* GeoTools logger level (ERROR by default) */
+        for (String logger_<%=cid %> : new String[] { "org.geotools.data", "org.geotools.factory", "org.geotools.resource",
+                "org.geotools.util", "org.geotools.referencing.factory", "org.geotools.jdbc" }) {
+            java.util.logging.Logger.getLogger(logger_<%=cid %>).setLevel(java.util.logging.Level.<%=julLevel %>);
+        }
+
+        org.geotools.api.referencing.crs.CoordinateReferenceSystem 
+                targetCRS_<%=cid %> = null;
+<%
+        /* Projection */
+        if (forceCRS.equals("true")) {
+%>        
+        try {
+            targetCRS_<%=cid %> = org.geotools.referencing.CRS.decode(<%=targetCRS %>);
+        } catch (Exception e) {
+            System.out.println (e.getMessage());
+        }
+<%
+        }
+        
+
+        /* Metadata */ 
+        if (md.equals("true")) {
+%>
+        /* Initialize metadata (ie. Load template and set main element) */
+        org.talend.sdi.metadata.Metadata md_<%=cid %> = new org.talend.sdi.metadata.Metadata (
+                                                    org.talend.sdi.metadata.Metadata.Standard.ISO,
+                                                    <%=mdTitle %>,
+                                                    <%=mdPurpose %>,
+                                                    <%=mdAbstract %>,
+                                                    "<%=mdTopicCategory %>",
+                                                    <%=mdTpl %>
+                                                    );
+        if (! md_<%=cid %>.setDateStamp ())
+            System.out.println ("<%=cid %> | Metadata | Can't set date stamp");
+
+<%
+            /* Type of feature from Codelist complex/composite/solid/surface/curve/point */
+            if (geometry.equals("org.locationtech.jts.geom.Point") ||
+                geometry.equals("org.locationtech.jts.geom.MultiPoint")) {
+%>
+                if (! md_<%=cid %>.setGeometricObjectType ("point"))
+                    System.out.println ("<%=cid %> | Metadata | Can't set geom type");
+<%
+            } else  if (geometry.equals("org.locationtech.jts.geom.Polygon") ||
+                geometry.equals("org.locationtech.jts.geom.MultiPolygon")) {
+%>
+                if (! md_<%=cid %>.setGeometricObjectType ("surface"))
+                    System.out.println ("<%=cid %> | Metadata | Can't set geom type");
+<%
+            } else  if (geometry.equals("org.locationtech.jts.geom.Line") ||
+                geometry.equals("org.locationtech.jts.geom.MultiLine")) {
+%>
+                if (! md_<%=cid %>.setGeometricObjectType ("curve"))
+                    System.out.println ("<%=cid %> | Metadata | Can't set geom type");
+<%
+            } else {
+%>
+                if (! md_<%=cid %>.setGeometricObjectType ("complex"))
+                    System.out.println ("<%=cid %> | Metadata | Can't set geom type");
+<%
+            }
+%>
+
+
+        /* Initialize element to be generated from flow */
+        org.geotools.geometry.jts.ReferencedEnvelope bbox<%=cid %> = new org.geotools.geometry.jts.ReferencedEnvelope();
+<%
+        }
+
+        if (formatType.equals("SHAPEFILE")) {
+%>
+        
+        /* create shapefile data store */
+        java.io.File file_<%=cid %> = new java.io.File(<%=filename %>);
+
+<%
+            /* DBF Charset */
+            if (charset.equals("\"\"")) {
+%>      
+         org.geotools.api.data.DataStore store_<%=cid %> =
+            new org.geotools.data.shapefile.ShapefileDataStore(file_<%=cid %>.toURI().toURL());
+<%
+            } else {
+%>
+        java.nio.charset.Charset cs_<%=cid %> = java.nio.charset.Charset.forName(<%=charset %>);
+
+        org.geotools.data.shapefile.ShapefileDataStore shapefileStore_<%=cid %> =
+            new org.geotools.data.shapefile.ShapefileDataStore(file_<%=cid %>.toURI().toURL());
+        shapefileStore_<%=cid %>.setCharset(cs_<%=cid %>);
+        org.geotools.api.data.DataStore store_<%=cid %> = shapefileStore_<%=cid %>;
+<%
+            }
+%>
+        String schemaName_<%=cid %> = "talend";
+        
+<%
+        } else if (formatType.equals("POSTGIS")) {
+%>  
+
+        java.util.Map params_<%=cid %> = new java.util.HashMap();
+        params_<%=cid %>.put("dbtype", "postgis");                //must be postgis
+        params_<%=cid %>.put("host", <%=dbHost %>);               //the name or ip address of the machine running PostGIS
+        params_<%=cid %>.put("port", Integer.valueOf(<%=dbPort %>));  //the port that PostGIS is running on (generally 5432)
+        params_<%=cid %>.put("database", <%=dbName %>);           //the name of the database to connect to.
+        params_<%=cid %>.put("user", <%=dbUser %>);               //the user to connect with
+        params_<%=cid %>.put("passwd", <%=dbPasswd %>);           //the password of the user.
+        params_<%=cid %>.put("schema", <%=dbSchema %>);           //the schema.
+        
+        /* create PostgisDataStoreFactory */
+        org.geotools.data.postgis.PostgisNGDataStoreFactory factory_<%=cid %> = 
+            new org.geotools.data.postgis.PostgisNGDataStoreFactory(); 
+        
+        /* create postgis database store */
+        /* org.geotools.api.data.DataStore store_<%=cid %> = org.geotools.api.data.DataStoreFinder.getDataStore(params_<%=cid %>); */
+        
+        org.geotools.api.data.DataStore store_<%=cid %> = factory_<%=cid %>.createDataStore(params_<%=cid %>); 
+        
+        String schemaName_<%=cid %> = <%=dbTable %>.toLowerCase();
+        
+<%
+        }
+%>      
+
+        /* create a map of columns for later use */
+        java.util.Map<String, Integer> map_<%=cid %> = new java.util.HashMap<String, Integer>();
+
+        /* create schema */
+        org.geotools.feature.simple.SimpleFeatureTypeBuilder ftBuilder_<%=cid %> = new org.geotools.feature.simple.SimpleFeatureTypeBuilder();
+        ftBuilder_<%=cid %>.setName(schemaName_<%=cid %>);
+
+		/* Initialize Attribute Type Builder */
+        org.geotools.feature.AttributeTypeBuilder geoAttBuilder_<%=cid %> = null;
+        org.geotools.feature.AttributeTypeBuilder attBuilder_<%=cid %> = null;       
+ 
+<%
+        // TODO : Use column map to produce metadata using ISO 19110 ? 
+ 
+        List<IMetadataColumn> columns = metadata.getListColumns();
+        int sizeColumns = columns.size();
+        int colIdx = 0;
+        
+        // Geometry must be the first attribute in schema (in MIF which is not supported anymore)
+        for (int i = 0; i < sizeColumns; i++) {
+            IMetadataColumn column = columns.get(i);
+            JavaType javaType = JavaTypesManager.getJavaTypeFromId(column.getTalendType());
+ 
+            /* Hack: Postgres doesn't like uppercase column names */
+            String columnLabel = column.getLabel();
+            if (formatType.equals("POSTGIS")) {
+                columnLabel = column.getLabel().toLowerCase();
+            }
+            if (javaType == JavaTypesManager.getJavaTypeFromId("id_Geometry")) {
+                // If using CRS in PostGIS context set the CRS at the feature level
+%>
+	geoAttBuilder_<%=cid %> = new org.geotools.feature.AttributeTypeBuilder();
+	geoAttBuilder_<%=cid %>.setBinding(<%=geometry %>.class);
+	geoAttBuilder_<%=cid %>.setNillable(true);
+<%
+                if (forceCRS.equals("true")) {
+%>
+        geoAttBuilder_<%=cid %>.setCRS(targetCRS_<%=cid %>);
+<%
+                } 
+                if (formatType.equals("POSTGIS")) {
+%>
+        geoAttBuilder_<%=cid %>.setName(<%=dbCol %>);
+        ftBuilder_<%=cid %>.add(geoAttBuilder_<%=cid %>.buildDescriptor(<%=dbCol %>, geoAttBuilder_<%=cid %>.buildGeometryType()));
+        map_<%=cid %>.put(<%=dbCol %>, <%=colIdx %>);
+<%        
+		} else {
+%> 
+	geoAttBuilder_<%=cid %>.setName("<%=column.getLabel() %>");
+	ftBuilder_<%=cid %>.add(geoAttBuilder_<%=cid %>.buildDescriptor("<%=column.getLabel() %>", geoAttBuilder_<%=cid %>.buildGeometryType()));
+	map_<%=cid %>.put("<%=column.getLabel() %>", <%=colIdx %>);
+<%
+		}
+                break;
+            }
+        }
+        
+        for (int i = 0; i < sizeColumns; i++) {
+            IMetadataColumn column = columns.get(i);
+            JavaType javaType = JavaTypesManager.getJavaTypeFromId(column.getTalendType());
+            // force nullable to true because geotools won't accept primitive types in schema
+            String typeToGenerate = JavaTypesManager.getTypeToGenerate(column.getTalendType(), true);
+
+            /* Hack: Postgres doesn't like uppercase column names */
+            String columnLabel = column.getLabel();
+            if (formatType.equals("POSTGIS")) {
+                columnLabel = column.getLabel().toLowerCase();
+            }
+
+            if (javaType != JavaTypesManager.getJavaTypeFromId("id_Geometry")) {
+                colIdx ++;
+%>
+	attBuilder_<%=cid %> = new org.geotools.feature.AttributeTypeBuilder();
+	attBuilder_<%=cid %>.setName("<%=columnLabel %>");
+	attBuilder_<%=cid %>.setBinding(<%=typeToGenerate %>.class);
+	attBuilder_<%=cid %>.setNillable(<%=column.isNullable() %>);
+<%
+				// Set lentgh in schema if specified.
+				// Check 0 value too due to stange TOS behavior removing specified length in schema
+				if (column.getLength() != null && !column.getLength().toString().equals("0")) {	
+%>
+	attBuilder_<%=cid %>.setLength(<%=column.getLength() %>);
+	
+<%
+				}
+%>
+                
+	ftBuilder_<%=cid %>.add(attBuilder_<%=cid %>.buildDescriptor("<%=columnLabel %>",attBuilder_<%=cid %>.buildType()));
+                
+    map_<%=cid %>.put("<%=column.getLabel() %>", <%=colIdx %>);
+<% 
+            }
+        }
+        
+        if (formatType.equals("POSTGIS")) {
+%>
+        /* drop table if it already exists */
+        try {
+            org.geotools.jdbc.JDBCDataStore pgStore =  
+                (org.geotools.jdbc.JDBCDataStore) store_<%=cid %>;
+            java.sql.Connection conn = pgStore.getDataSource().getConnection();
+            conn.setAutoCommit(true);
+            java.sql.Statement statement = conn.createStatement();
+            String sql = "DROP TABLE " + <%=dbSchema %> + "." + schemaName_<%=cid %> + ";";
+            statement.execute(sql);
+            conn.close();
+            System.out.println("INFO: Table " + <%=dbSchema %> + "." + schemaName_<%=cid %> + " dropped.");
+        } catch (Exception e) {
+            // table doesn't exist
+        }
+<%
+        }
+%>
+	      
+<%
+		// In not in append mode - create the schema
+		if (append.equals("false")) {
+%>      
+		org.geotools.api.feature.simple.SimpleFeatureType featureType_<%=cid %> = ftBuilder_<%=cid %>.buildFeatureType();
+		String typeName_<%=cid %> = featureType_<%=cid %>.getTypeName();
+		  		
+		store_<%=cid %>.createSchema(featureType_<%=cid %>);
+<%
+			if (formatType.equals("SHAPEFILE")) {
+				// GeoTools 35 : un shapefile porte le nom de son fichier, pas celui du type créé.
+%>
+		typeName_<%=cid %> = store_<%=cid %>.getTypeNames()[0];
+<%
+			}
+%>
+
+		org.geotools.api.data.FeatureWriter<org.geotools.api.feature.simple.SimpleFeatureType,org.geotools.api.feature.simple.SimpleFeature> writer_<%=cid %> =
+			store_<%=cid %>.getFeatureWriter(typeName_<%=cid %>, org.geotools.api.data.Transaction.AUTO_COMMIT);
+<%
+		} else {
+			// If append, check file exist and append, if not create it 
+%>        
+
+		String typeName_<%=cid %> = "";
+		org.geotools.api.feature.simple.SimpleFeatureType featureType_<%=cid %> = null;
+		org.geotools.api.data.FeatureWriter<org.geotools.api.feature.simple.SimpleFeatureType,org.geotools.api.feature.simple.SimpleFeature> writer_<%=cid %> = null;	 
+		
+		if (file_<%=cid %>.exists()) {
+			typeName_<%=cid %> = store_<%=cid %>.getTypeNames()[0];
+			
+			org.geotools.api.data.FeatureSource source_<%=cid %> = store_<%=cid %>.getFeatureSource(typeName_<%=cid %>);
+			writer_<%=cid %> = 
+				store_<%=cid %>.getFeatureWriterAppend(typeName_<%=cid %>, 
+				((org.geotools.api.data.FeatureStore) source_<%=cid %>).getTransaction());
+	    } else {
+			featureType_<%=cid %> = ftBuilder_<%=cid %>.buildFeatureType();
+			typeName_<%=cid %> = featureType_<%=cid %>.getTypeName();
+			  		store_<%=cid %>.createSchema(featureType_<%=cid %>);
+<%
+			if (formatType.equals("SHAPEFILE")) {
+%>
+			typeName_<%=cid %> = store_<%=cid %>.getTypeNames()[0];
+<%
+			}
+%>
+			writer_<%=cid %> = store_<%=cid %>.getFeatureWriter(typeName_<%=cid %>, org.geotools.api.data.Transaction.AUTO_COMMIT);
+	    }
+<%
+		}
+%>        
+
+<%    
+
+        /* Projection for shapefile - Force Shapefile CRS */ 
+        if (formatType.equals("SHAPEFILE") && forceCRS.equals("true")) {
+%>        
+        ((org.geotools.data.shapefile.ShapefileDataStore)store_<%=cid %>).forceSchemaCRS(targetCRS_<%=cid %>);
+<%
+        }
+        // TODO others.
+    }
+}
+%>

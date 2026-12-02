@@ -1,0 +1,170 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="false" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="true"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Snowflake</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="REJECT" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW" LINE_STYLE="2" COLOR="FF0000"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="0"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="snowflake"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tSnowflakeConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.account" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.authenticationType" FIELD="CLOSED_LIST" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>BASIC</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="KEY_PAIR" VALUE="KEY_PAIR"/>
+        <ITEM NAME="OAUTH" VALUE="OAUTH"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.userId" FIELD="TEXT" NUM_ROW="13" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType != 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.userPassword.password" FIELD="PASSWORD" NUM_ROW="18" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'BASIC')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.keyAlias" FIELD="TEXT" NUM_ROW="24" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'KEY_PAIR')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthTokenEndpoint" FIELD="TEXT" NUM_ROW="30" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.clientId" FIELD="TEXT" NUM_ROW="37" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.clientSecret" FIELD="PASSWORD" NUM_ROW="45" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.grantType" FIELD="CLOSED_LIST" NUM_ROW="54" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')" GENERIC_AFTER="true">
+      <DEFAULT>CLIENT_CREDENTIALS</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="CLIENT_CREDENTIALS" VALUE="CLIENT_CREDENTIALS"/>
+        <ITEM NAME="PASSWORD" VALUE="PASSWORD"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthUserName" FIELD="TEXT" NUM_ROW="64" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'OAUTH' and connection.oauthProperties.grantType == 'PASSWORD'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.oauthPassword" FIELD="PASSWORD" NUM_ROW="75" SHOW_IF="(connection.referencedComponent == '' and (connection.authenticationType == 'OAUTH' and connection.oauthProperties.grantType == 'PASSWORD'))">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.oauthProperties.scope" FIELD="TEXT" NUM_ROW="87" SHOW_IF="(connection.referencedComponent == '' and connection.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.warehouse" FIELD="TEXT" NUM_ROW="95" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.schemaName" FIELD="TEXT" NUM_ROW="104" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.db" FIELD="TEXT" NUM_ROW="114" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="table.tableName" FIELD="TEXT" NUM_ROW="117" GENERIC_CHOICES="true" GENERIC_AFTER="true">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="table.main.schema" FIELD="SCHEMA_TYPE" NUM_ROW="120" CONTEXT="FLOW" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="tableAction" FIELD="CLOSED_LIST" NUM_ROW="123" GENERIC_AFTER="true">
+      <DEFAULT>NONE</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="NONE" VALUE="NONE"/>
+        <ITEM NAME="DROP_CREATE" VALUE="DROP_CREATE"/>
+        <ITEM NAME="CREATE" VALUE="CREATE"/>
+        <ITEM NAME="CREATE_IF_NOT_EXISTS" VALUE="CREATE_IF_NOT_EXISTS"/>
+        <ITEM NAME="DROP_IF_EXISTS_AND_CREATE" VALUE="DROP_IF_EXISTS_AND_CREATE"/>
+        <ITEM NAME="CLEAR" VALUE="CLEAR"/>
+        <ITEM NAME="TRUNCATE" VALUE="TRUNCATE"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="outputAction" FIELD="CLOSED_LIST" NUM_ROW="127" GENERIC_AFTER="true">
+      <DEFAULT>INSERT</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="INSERT" VALUE="INSERT"/>
+        <ITEM NAME="UPDATE" VALUE="UPDATE"/>
+        <ITEM NAME="UPSERT" VALUE="UPSERT"/>
+        <ITEM NAME="DELETE" VALUE="DELETE"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="upsertKeyColumn" FIELD="TEXT" NUM_ROW="127" SHOW_IF="(outputAction == 'UPSERT' and useSchemaKeysForUpsert == 'false')" GENERIC_CHOICES="true">
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="132">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaReject.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="REJECT"/>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.autoCommit" FIELD="CHECK" NUM_ROW="2" SHOW="false">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.jdbcParameters" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.loginTimeout" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>15</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.role" FIELD="TEXT" NUM_ROW="14" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.regionID" FIELD="TEXT" NUM_ROW="20" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="convertColumnsAndTableToUppercase" FIELD="CHECK" NUM_ROW="22">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="convertEmptyStringsToNull" FIELD="CHECK" NUM_ROW="25">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useSchemaKeysForUpsert" FIELD="CHECK" NUM_ROW="29" SHOW_IF="outputAction == 'UPSERT'" GENERIC_AFTER="true">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="enforceDatabaseSchema" FIELD="CHECK" NUM_ROW="34" SHOW="false">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="usePersonalDBType" FIELD="CHECK" NUM_ROW="40" SHOW_IF="(tableAction == 'DROP_CREATE' or tableAction == 'CREATE' or tableAction == 'CREATE_IF_NOT_EXISTS' or tableAction == 'DROP_IF_EXISTS_AND_CREATE')" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="dbtypeTable" FIELD="TABLE" NUM_ROW="47" SHOW_IF="((tableAction == 'DROP_CREATE' or tableAction == 'CREATE' or tableAction == 'CREATE_IF_NOT_EXISTS' or tableAction == 'DROP_IF_EXISTS_AND_CREATE') and usePersonalDBType == 'true')">
+      <ITEMS>
+        <ITEM NAME="column"/>
+        <ITEM NAME="dbtype"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="useSchemaDatePattern" FIELD="CHECK" NUM_ROW="55">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useDateMapping" FIELD="CHECK" NUM_ROW="64" SHOW="false" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="dateMapping" FIELD="CLOSED_LIST" NUM_ROW="64" SHOW="false">
+      <DEFAULT>DATE</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="DATE" VALUE="DATE"/>
+        <ITEM NAME="DATETIME" VALUE="DATETIME"/>
+        <ITEM NAME="TIME" VALUE="TIME"/>
+        <ITEM NAME="TIMESTAMP" VALUE="TIMESTAMP"/>
+        <ITEM NAME="TIMESTAMP_LTZ" VALUE="TIMESTAMP_LTZ"/>
+        <ITEM NAME="TIMESTAMP_NTZ" VALUE="TIMESTAMP_NTZ"/>
+        <ITEM NAME="TIMESTAMP_TZ" VALUE="TIMESTAMP_TZ"/>
+      </ITEMS>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_LINE" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_SUCCESS" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+    <RETURN NAME="NB_REJECT" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

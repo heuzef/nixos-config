@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COMPONENT>
+  <HEADER PLATEFORM="ALL" SERIAL="" VERSION="1" STATUS="ALPHA" COMPATIBILITY="ALL" AUTHOR="newjdbc" RELEASE_DATE="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="true" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false" KIT_TYPE="connection" KIT_FAMILY="JDBC" KIT_NAME="JDBCConnection" KIT_PLUGIN="newjdbc">
+    <SIGNATURE/>
+  </HEADER>
+  <FAMILIES>
+    <FAMILY>Databases/DB Specifics/JDBC</FAMILY>
+  </FAMILIES>
+  <DOCUMENTATION><URL/></DOCUMENTATION>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="0" MAX_INPUT="0"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="configuration.enableDBType" KIT="true" FIELD="CHECK" NUM_ROW="1">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dbType" KIT="true" FIELD="TEXT" NUM_ROW="2" SHOW_IF="configuration.enableDBType == 'true'" KIT_ACTION_TYPE="dynamic_values" KIT_ACTION="ACTION_LIST_SUPPORTED_DB" KIT_ACTION_PARAMS="">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.handler" KIT="true" FIELD="TEXT" NUM_ROW="2" SHOW_IF="(configuration.dbType == 'Aurora' or configuration.dbType == 'SingleStore')" KIT_ACTION_TYPE="suggestions" KIT_ACTION="ACTION_LIST_HANDLERS_DB" KIT_ACTION_PARAMS="dbType=configuration.dbType">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.setRawUrl" KIT="true" FIELD="CHECK" NUM_ROW="3" SHOW_IF="configuration.enableDBType == 'true'">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.jdbcUrl" KIT="true" FIELD="TEXT" NUM_ROW="4" SHOW_IF="configuration.setRawUrl == 'true'">
+      <DEFAULT>&quot;jdbc:&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.host" KIT="true" FIELD="TEXT" NUM_ROW="5" SHOW_IF="configuration.setRawUrl == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.port" KIT="true" FIELD="TEXT" NUM_ROW="6" SHOW_IF="configuration.setRawUrl == 'false'">
+      <DEFAULT>80</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.database" KIT="true" FIELD="TEXT" NUM_ROW="7" SHOW_IF="configuration.setRawUrl == 'false'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.parameters" KIT="true" FIELD="TABLE" NUM_ROW="8" SHOW_IF="configuration.setRawUrl == 'false'" NB_LINES="3">
+      <ITEMS>
+        <ITEM NAME="configuration.parameters[].key" FIELD="TEXT" VALUE="&quot;&quot;"/>
+        <ITEM NAME="configuration.parameters[].value" FIELD="TEXT" VALUE="&quot;&quot;"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.jdbcDriver" KIT="true" FIELD="TABLE" NUM_ROW="9" NB_LINES="3">
+      <ITEMS>
+        <ITEM NAME="configuration.jdbcDriver[].path" FIELD="TEXT" VALUE="&quot;&quot;"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.jdbcClass" KIT="true" FIELD="TEXT" NUM_ROW="10" KIT_ACTION_TYPE="suggestions" KIT_ACTION="GUESS_DRIVER_CLASS" KIT_ACTION_PARAMS="driverJars=configuration.jdbcDriver">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.userId" KIT="true" FIELD="TEXT" NUM_ROW="11" SHOW_IF="(configuration.dbType != 'Snowflake' or configuration.authenticationType != 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.password" KIT="true" FIELD="PASSWORD" NUM_ROW="12" SHOW_IF="(configuration.dbType != 'Snowflake' or configuration.authenticationType == 'BASIC')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.useSharedDBConnection" KIT="true" FIELD="CHECK" NUM_ROW="13">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.sharedDBConnectionName" KIT="true" FIELD="TEXT" NUM_ROW="14" SHOW_IF="configuration.useSharedDBConnection == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.useDataSource" KIT="true" FIELD="CHECK" NUM_ROW="15">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dataSourceAlias" KIT="true" FIELD="TEXT" NUM_ROW="16" SHOW_IF="configuration.useDataSource == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.dbMapping" KIT="true" FIELD="TEXT" NUM_ROW="17">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.authenticationType" KIT="true" FIELD="CLOSED_LIST" NUM_ROW="18" SHOW_IF="configuration.dbType == 'Snowflake'">
+      <ITEMS DEFAULT="BASIC">
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="KEY_PAIR" VALUE="KEY_PAIR"/>
+        <ITEM NAME="OAUTH" VALUE="OAUTH"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.privateKey" KIT="true" FIELD="PASSWORD" NUM_ROW="19" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'KEY_PAIR')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.privateKeyPassword" KIT="true" FIELD="PASSWORD" NUM_ROW="20" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'KEY_PAIR')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.oauthTokenEndpoint" KIT="true" FIELD="TEXT" NUM_ROW="21" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.clientId" KIT="true" FIELD="TEXT" NUM_ROW="22" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.clientSecret" KIT="true" FIELD="PASSWORD" NUM_ROW="23" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.grantType" KIT="true" FIELD="CLOSED_LIST" NUM_ROW="24" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH')">
+      <ITEMS DEFAULT="CLIENT_CREDENTIALS">
+        <ITEM NAME="CLIENT_CREDENTIALS" VALUE="CLIENT_CREDENTIALS"/>
+        <ITEM NAME="PASSWORD" VALUE="PASSWORD"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.oauthUsername" KIT="true" FIELD="TEXT" NUM_ROW="25" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH' and configuration.grantType == 'PASSWORD')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.oauthPassword" KIT="true" FIELD="PASSWORD" NUM_ROW="26" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH' and configuration.grantType == 'PASSWORD')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.scope" KIT="true" FIELD="TEXT" NUM_ROW="27" SHOW_IF="(configuration.dbType == 'Snowflake' and configuration.authenticationType == 'OAUTH')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.$healthcheck" FIELD="TACOKIT_BUTTON" NUM_ROW="28" KIT_ACTION_TYPE="healthcheck" KIT_ACTION="CheckConnection" KIT_ACTION_PARAMS="dataStore=configuration"/>
+    <PARAMETER NAME="TACOKIT_COMPONENT_ID" FIELD="TECHNICAL" SHOW="false" NUM_ROW="29"><DEFAULT>bmV3amRiYyNKREJDI0lucHV0Connection</DEFAULT></PARAMETER>
+    <PARAMETER NAME="___TACOKIT_COMPONENT_PLUGIN_NAME___" FIELD="TECHNICAL" SHOW="false" NUM_ROW="30"><DEFAULT>newjdbc</DEFAULT></PARAMETER>
+    <PARAMETER NAME="configuration.__version" KIT="true" FIELD="TECHNICAL" SHOW="false" NUM_ROW="31"><DEFAULT>-1</DEFAULT></PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="configuration.useAutoCommit" KIT="true" FIELD="CHECK" NUM_ROW="1">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.autoCommit" KIT="true" FIELD="CHECK" NUM_ROW="2" SHOW_IF="configuration.useAutoCommit == 'true'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.defineProtocol" KIT="true" FIELD="CHECK" NUM_ROW="3" SHOW_IF="configuration.setRawUrl == 'false'">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.protocol" KIT="true" FIELD="TEXT" NUM_ROW="3" SHOW_IF="(configuration.setRawUrl == 'false' and configuration.defineProtocol == 'true')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.connectionTimeOut" KIT="true" FIELD="TEXT" NUM_ROW="4" SHOW_IF="configuration.enableDBType == 'true'">
+      <DEFAULT>30</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="configuration.connectionValidationTimeOut" KIT="true" FIELD="TEXT" NUM_ROW="5" SHOW_IF="configuration.enableDBType == 'true'">
+      <DEFAULT>10</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION>
+    <IMPORTS>
+      <IMPORT NAME="component-api" MODULE="component-api-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-api/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-spi" MODULE="component-spi-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-spi/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-impl" MODULE="component-runtime-impl-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-impl/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-manager" MODULE="component-runtime-manager-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-manager/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-di" MODULE="component-runtime-di-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-di/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="component-runtime-design-extension" MODULE="component-runtime-design-extension-1.62.1.jar" MVN="mvn:org.talend.sdk.component/component-runtime-design-extension/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="container-core" MODULE="container-core-1.62.1.jar" MVN="mvn:org.talend.sdk.component/container-core/1.62.1" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-annotation_1.3_spec" MODULE="geronimo-annotation_1.3_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-annotation_1.3_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-json_1.1_spec" MODULE="geronimo-json_1.1_spec-1.3.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-json_1.1_spec/1.3" REQUIRED="true"/>
+      <IMPORT NAME="geronimo-jsonb_1.0_spec" MODULE="geronimo-jsonb_1.0_spec-1.2.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-jsonb_1.0_spec/1.2" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-jsonb" MODULE="johnzon-jsonb-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-jsonb/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-mapper" MODULE="johnzon-mapper-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-mapper/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="johnzon-core" MODULE="johnzon-core-1.2.20.jar" MVN="mvn:org.apache.johnzon/johnzon-core/1.2.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-finder-shaded" MODULE="xbean-finder-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-finder-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-reflect" MODULE="xbean-reflect-4.20.jar" MVN="mvn:org.apache.xbean/xbean-reflect/4.20" REQUIRED="true"/>
+      <IMPORT NAME="xbean-asm9-shaded" MODULE="xbean-asm9-shaded-4.20.jar" MVN="mvn:org.apache.xbean/xbean-asm9-shaded/4.20" REQUIRED="true"/>
+      <IMPORT NAME="rhino" MODULE="rhino-1.7.14.jar" MVN="mvn:org.mozilla/rhino/1.7.14" REQUIRED="true"/>
+      <IMPORT NAME="HikariCP" MODULE="HikariCP-3.4.2-talend20200325.jar" MVN="mvn:com.zaxxer/HikariCP/3.4.2-talend20200325" REQUIRED="true"/>
+      <IMPORT NAME="commons-codec" MODULE="commons-codec-1.14.jar" MVN="mvn:commons-codec/commons-codec/1.14" REQUIRED="true"/>
+      <IMPORT NAME="talendcsv" MODULE="talendcsv-1.1.0.jar" MVN="mvn:org.talend.components/talendcsv/1.1.0" REQUIRED="true"/>
+      <IMPORT NAME="bcmail-jdk15on" MODULE="bcmail-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcmail-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcutil-jdk15on" MODULE="bcutil-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcutil-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcpkix-jdk15on" MODULE="bcpkix-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcpkix-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="bcprov-jdk15on" MODULE="bcprov-jdk15on-1.70.jar" MVN="mvn:org.bouncycastle/bcprov-jdk15on/1.70" REQUIRED="true"/>
+      <IMPORT NAME="newjdbc" MODULE="newjdbc-1.53.0-SNAPSHOT.jar" MVN="mvn:org.talend.components/newjdbc/1.53.0-SNAPSHOT" REQUIRED="true"/>
+    </IMPORTS>
+  </CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="ERROR_MESSAGE" TYPE="id_String" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

@@ -1,0 +1,28 @@
+<%@ jet
+	imports="
+		org.talend.core.model.process.INode
+		org.talend.core.model.process.ElementParameterParser
+		org.talend.core.model.process.IConnection
+		org.talend.designer.codegen.config.CodeGeneratorArgument
+		java.util.List
+	"
+%>
+<%
+	// Talaxie: an xlsx workbook not written (error in the flow) is released: its temporary files
+	// (poifiles/poi-sxssf-sheet*.xml) are deleted and the file read for an append is closed.
+	CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
+	INode node = (INode)codeGenArgument.getArgument();
+	String cid = node.getUniqueName();
+	boolean version07 = ("true").equals(ElementParameterParser.getValue(node,"__VERSION_2007__"));
+	List< ? extends IConnection> conns = node.getIncomingConnections();
+	if (version07 && conns != null && conns.size() > 0 && conns.get(0) != null) {
+%>
+	if(resourceMap.get("finish_<%=cid%>") == null){
+		org.talend.ExcelTool xlsxTool_<%=cid%> = (org.talend.ExcelTool) resourceMap.get("xlsxTool_<%=cid%>");
+		if(xlsxTool_<%=cid%> != null){
+			xlsxTool_<%=cid%>.dispose();
+		}
+	}
+<%
+	}
+%>

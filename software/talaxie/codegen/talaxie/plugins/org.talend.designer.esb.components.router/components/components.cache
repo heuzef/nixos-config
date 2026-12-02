@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<component_cache:ComponentsCache xmlns:component_cache="http://www.talend.org/component_cache">
+  <componentEntryMap key="tRouteIn">
+    <value originalFamilyName="Technical" version="0.101" isTechnical="true" uriString="\components\tRouteIn\tRouteIn_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.router" providerId="org.talend.designer.esb.components.router.ComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="tRouteInput">
+    <value originalFamilyName="ESB/Route" version="0.102" uriString="\components\tRouteInput\tRouteInput_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.router" providerId="org.talend.designer.esb.components.router.ComponentsProvider">
+      <componentNames>tRouteLoop</componentNames>
+      <componentNames>tRouteIn</componentNames>
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="tRouteOutput">
+    <value originalFamilyName="ESB/Route" version="0.102" uriString="\components\tRouteOutput\tRouteOutput_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.router" providerId="org.talend.designer.esb.components.router.ComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="tRouteFault">
+    <value originalFamilyName="ESB/Route" version="0.102" uriString="\components\tRouteFault\tRouteFault_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.router" providerId="org.talend.designer.esb.components.router.ComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="tRouteLoop">
+    <value originalFamilyName="Technical" version="0.101" isTechnical="true" uriString="\components\tRouteLoop\tRouteLoop_java.xml" pathSource="components" sourceBundleName="org.talend.designer.esb.components.router" providerId="org.talend.designer.esb.components.router.ComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+</component_cache:ComponentsCache>

@@ -1,0 +1,92 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Snowflake</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="snowflake"/>
+    <PARAMETER NAME="account" FIELD="TEXT" NUM_ROW="1">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="authenticationType" FIELD="CLOSED_LIST" NUM_ROW="3" GENERIC_AFTER="true">
+      <DEFAULT>BASIC</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="BASIC" VALUE="BASIC"/>
+        <ITEM NAME="KEY_PAIR" VALUE="KEY_PAIR"/>
+        <ITEM NAME="OAUTH" VALUE="OAUTH"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="userPassword.userId" FIELD="TEXT" NUM_ROW="7" SHOW_IF="authenticationType != 'OAUTH'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="userPassword.password" FIELD="PASSWORD" NUM_ROW="12" SHOW_IF="authenticationType == 'BASIC'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="keyAlias" FIELD="TEXT" NUM_ROW="16" SHOW_IF="authenticationType == 'KEY_PAIR'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.oauthTokenEndpoint" FIELD="TEXT" NUM_ROW="22" SHOW_IF="authenticationType == 'OAUTH'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.clientId" FIELD="TEXT" NUM_ROW="29" SHOW_IF="authenticationType == 'OAUTH'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.clientSecret" FIELD="PASSWORD" NUM_ROW="37" SHOW_IF="authenticationType == 'OAUTH'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.grantType" FIELD="CLOSED_LIST" NUM_ROW="46" SHOW_IF="authenticationType == 'OAUTH'" GENERIC_AFTER="true">
+      <DEFAULT>CLIENT_CREDENTIALS</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="CLIENT_CREDENTIALS" VALUE="CLIENT_CREDENTIALS"/>
+        <ITEM NAME="PASSWORD" VALUE="PASSWORD"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.oauthUserName" FIELD="TEXT" NUM_ROW="56" SHOW_IF="(authenticationType == 'OAUTH' and oauthProperties.grantType == 'PASSWORD')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.oauthPassword" FIELD="PASSWORD" NUM_ROW="67" SHOW_IF="(authenticationType == 'OAUTH' and oauthProperties.grantType == 'PASSWORD')">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oauthProperties.scope" FIELD="TEXT" NUM_ROW="79" SHOW_IF="authenticationType == 'OAUTH'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="warehouse" FIELD="TEXT" NUM_ROW="85">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaName" FIELD="TEXT" NUM_ROW="92">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="db" FIELD="TEXT" NUM_ROW="100">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="autoCommit" FIELD="CHECK" NUM_ROW="1">
+      <DEFAULT>true</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="jdbcParameters" FIELD="TEXT" NUM_ROW="3">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="loginTimeout" FIELD="TEXT" NUM_ROW="6">
+      <DEFAULT>15</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="role" FIELD="TEXT" NUM_ROW="10">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="regionID" FIELD="TEXT" NUM_ROW="15">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+  </RETURNS>
+</COMPONENT>

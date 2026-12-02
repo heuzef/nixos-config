@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<component_cache:ComponentsCache xmlns:component_cache="http://www.talend.org/component_cache">
+  <componentEntryMap key="cJMS">
+    <value originalFamilyName="Connectivity/Messaging" version="0.102" uriString="/components/cJMS/cJMS_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSSES">
+    <value originalFamilyName="AWS|Connectivity/Messaging" version="0.102" uriString="/components/cAWSSES/cAWSSES_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-ses" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="aws-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/joda-time-2.11.1.jar" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+      <importType mODULE="commons-codec-1.15.jar" nAME="commons-codec-1.15.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.common/lib/commons-codec-1.15.jar" MVN="mvn:commons-codec/commons-codec/1.15"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAzureStorageBlob">
+    <value originalFamilyName="Azure|Connectivity/File" version="0.102" isVisibleInComponentDefinition="false" uriString="/components/cAzureStorageBlob/cAzureStorageBlob_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-azure" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="azure-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+      <importType mODULE="commons-codec-1.15.jar" nAME="commons-codec-1.15.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.common/lib/commons-codec-1.15.jar" MVN="mvn:commons-codec/commons-codec/1.15"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSetProperty">
+    <value originalFamilyName="Core" version="0.102" uriString="/components/cSetProperty/cSetProperty_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="VALUES.LANGUAGE IN ['groovy']"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="VALUES.LANGUAGE IN ['jsonpath']"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="VALUES.LANGUAGE IN ['xquery']"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cExchangePattern">
+    <value originalFamilyName="Core" version="0.102" uriString="/components/cExchangePattern/cExchangePattern_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cXmlParser">
+    <value originalFamilyName="Transformation/Data Formats" version="0.1" uriString="/components/cXmlParser/cXmlParser_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-jacksonxml-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jacksonxml" rEQUIREDIF="XML_LIBRARY == 'jacksonxml'" MVN="mvn:org.talend.camel.libraries/camel-jacksonxml-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xstream-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xstream" rEQUIREDIF="XML_LIBRARY == 'xstream'" MVN="mvn:org.talend.camel.libraries/camel-xstream-alldep/4.8.1.R2023-12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cFlatPack">
+    <value originalFamilyName="Transformation" version="0.102" uriString="/components/cFlatPack/cFlatPack_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-flatpack" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cWireTap">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cWireTap/cWireTap_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="(EXPRESSION == 'true') AND (NEW_EXCHANGE == 'true') AND (LANGUAGES == 'groovy')"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="(EXPRESSION == 'true') AND (NEW_EXCHANGE == 'true') AND (LANGUAGES == 'jsonpath')"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="(EXPRESSION == 'true') AND (NEW_EXCHANGE == 'true') AND (LANGUAGES == 'xquery')"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cMQTT">
+    <value originalFamilyName="Connectivity/Messaging|Connectivity/Internet of Things" version="0.102" uriString="/components/cMQTT/cMQTT_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cConvertBodyTo">
+    <value originalFamilyName="Transformation" version="0.102" uriString="/components/cConvertBodyTo/cConvertBodyTo_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cMessageRouter">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cMessageRouter/cMessageRouter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="#LINK@CONNECTOR.ROUTE_WHEN.ROUTETYPE == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="#LINK@CONNECTOR.ROUTE_WHEN.ROUTETYPE == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="#LINK@CONNECTOR.ROUTE_WHEN.ROUTETYPE == 'xquery'"/>
+      <importType mODULE="geronimo-ws-metadata_2.0_spec-1.1.3.jar" nAME="geronimo-ws-metadata_2.0_spec-1.1.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/geronimo-ws-metadata_2.0_spec-1.1.3.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-ws-metadata_2.0_spec/1.1.3"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cDirectVM">
+    <value originalFamilyName="Core" version="0.1" uriString="/components/cDirectVM/cDirectVM_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSSNS">
+    <value originalFamilyName="AWS|Connectivity/Messaging" version="0.1" uriString="/components/cAWSSNS/cAWSSNS_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-sns" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="aws-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/joda-time-2.11.1.jar" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cMock">
+    <value originalFamilyName="Testing" version="0.101" uriString="/components/cMock/cMock_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-test" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cXmlValidator">
+    <value originalFamilyName="Data Quality" version="0.1" uriString="/components/cXmlValidator/cXmlValidator_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="jackson-providers" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="camel-validator-4.8.1.jar" nAME="camel-validator-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-validator-4.8.1.jar" MVN="mvn:org.apache.camel/camel-validator/4.8.1"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cXmlWriter">
+    <value originalFamilyName="Transformation/Data Formats" version="0.1" uriString="/components/cXmlWriter/cXmlWriter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-jaxb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jaxb" rEQUIREDIF="XML_LIBRARY == 'jaxb'" MVN="mvn:org.talend.camel.libraries/camel-jaxb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jacksonxml-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jacksonxml" rEQUIREDIF="XML_LIBRARY == 'jacksonxml'" MVN="mvn:org.talend.camel.libraries/camel-jacksonxml-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xstream-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xstream" rEQUIREDIF="XML_LIBRARY == 'xstream'" MVN="mvn:org.talend.camel.libraries/camel-xstream-alldep/4.8.1.R2023-12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cContentEnricher">
+    <value originalFamilyName="Transformation" version="0.102" uriString="/components/cContentEnricher/cContentEnricher_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cHttp">
+    <value originalFamilyName="Connectivity/Internet" version="0.102" uriString="/components/cHttp/cHttp_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-http" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-jetty" rEQUIREDIF="SERVER=='true'"/>
+      <importType mODULE="commons-codec-1.15.jar" nAME="commons-codec-1.15.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.common/lib/commons-codec-1.15.jar" MVN="mvn:commons-codec/commons-codec/1.15"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cStop">
+    <value originalFamilyName="Miscellaneous" version="0.102" uriString="/components/cStop/cStop_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSMQBroker">
+    <value originalFamilyName="AWS|Connectivity/Messaging" version="0.102" isVisibleInComponentDefinition="false" uriString="/components/cAWSMQBroker/cAWSMQBroker_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-mq" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="aws-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/joda-time-2.11.1.jar" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+      <importType mODULE="commons-codec-1.15.jar" nAME="commons-codec-1.15.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.common/lib/commons-codec-1.15.jar" MVN="mvn:commons-codec/commons-codec/1.15"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cBean">
+    <value originalFamilyName="Custom" version="0.102" uriString="/components/cBean/cBean_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cDirect">
+    <value originalFamilyName="Core" version="0.1" uriString="/components/cDirect/cDirect_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cConfig">
+    <value originalFamilyName="Custom" version="0.101" uriString="/components/cConfig/cConfig_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cJavaDSLProcessor">
+    <value originalFamilyName="Core" version="0.101" uriString="/components/cJavaDSLProcessor/cJavaDSLProcessor_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cErrorHandler">
+    <value originalFamilyName="Exception Handling" version="0.101" uriString="/components/cErrorHandler/cErrorHandler_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSEDA">
+    <value originalFamilyName="Core" version="0.1" uriString="/components/cSEDA/cSEDA_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cMail">
+    <value originalFamilyName="Connectivity/Internet" version="0.102" uriString="/components/cMail/cMail_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-mail" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cREST">
+    <value originalFamilyName="Connectivity/Services" version="0.102" uriString="/components/cREST/cREST_java.xml" pathSource="components" repositoryType="METADATA_DATASERVICES_REST" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-cxf-rest" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-cxf-soap" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="jackson-providers" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="locator" rEQUIREDIF="SERVICE_LOCATOR == 'true'"/>
+      <importType mODULEGROUP="sam-agent" rEQUIREDIF="SERVICE_ACTIVITY_MONITOR == 'true'"/>
+      <importType mODULEGROUP="correlationid-policy" rEQUIREDIF="(ENABLE_CORRELATION == 'true')"/>
+      <importType mODULEGROUP="security-common" rEQUIREDIF="(ENABLE_SECURITY == 'true') AND ((SECURITY_TYPE == 'SAML') OR  (SECURITY_TYPE == 'OIDC'))"/>
+      <importType mODULE="cxf-rt-rs-service-description-common-openapi-4.1.0.jar" nAME="cxf-rt-rs-service-description-common-openapi-4.1.0" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/cxf-rt-rs-service-description-common-openapi-4.1.0.jar" MVN="mvn:org.apache.cxf/cxf-rt-rs-service-description-common-openapi/4.1.0"/>
+      <importType mODULE="jakarta.xml.ws-api-4.0.2.jar" nAME="jakarta.xml.ws-api-4.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.ws-api-4.0.2.jar" MVN="mvn:jakarta.xml.ws/jakarta.xml.ws-api/4.0.2"/>
+      <importType mODULE="jakarta.xml.bind-api-4.0.2.jar" nAME="jakarta.xml.bind-api-4.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.bind-api-4.0.2.jar" MVN="mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cDynamicRouter">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cDynamicRouter/cDynamicRouter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cLoop">
+    <value originalFamilyName="Orchestration" version="0.102" uriString="/components/cLoop/cLoop_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSplitter">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cSplitter/cSplitter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+      <importType mODULEGROUP="camel-jackson" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSetHeader">
+    <value originalFamilyName="Core" version="0.102" uriString="/components/cSetHeader/cSetHeader_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="VALUES.LANGUAGE IN ['groovy']"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="VALUES.LANGUAGE IN ['jsonpath']"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="VALUES.LANGUAGE IN ['xquery']"/>
+      <importType mODULE="jakarta.xml.soap-api-3.0.2.jar" nAME="jakarta.xml.soap-api-3.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.soap-api-3.0.2.jar" MVN="mvn:jakarta.xml.soap/jakarta.xml.soap-api/3.0.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cDelayer">
+    <value originalFamilyName="Orchestration" version="0.102" uriString="/components/cDelayer/cDelayer_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cMQConnectionFactory">
+    <value originalFamilyName="Connectivity/Messaging" version="0.102" uriString="/components/cMQConnectionFactory/cMQConnectionFactory_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-jms" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="activemq-all" rEQUIREDIF="(MQ_TYPE == 'ACTIVEMQ')"/>
+      <importType mODULE="commons-pool" rEQUIREDIF="(MQ_TYPE == 'ACTIVEMQ') AND (AMQ_POOL=='true')"/>
+      <importType mODULEGROUP="httpclient" rEQUIREDIF="(MQ_TYPE == 'ACTIVEMQ') AND (IS_AMQ_HTTP_BROKER=='true')"/>
+      <importType mODULE="xstream" rEQUIREDIF="(MQ_TYPE == 'ACTIVEMQ') AND (IS_AMQ_HTTP_BROKER=='true')"/>
+      <importType mODULE="xpp3" rEQUIREDIF="(MQ_TYPE == 'ACTIVEMQ') AND (IS_AMQ_HTTP_BROKER=='true')"/>
+      <importType mODULE="jakarta.jms-api" rEQUIREDIF="(MQ_TYPE == 'AMQP') OR (MQ_TYPE == 'ACTIVEMQ')"/>
+      <importType mODULEGROUP="camel-amqp" rEQUIREDIF="(MQ_TYPE == 'AMQP')"/>
+      <importType mODULEGROUP="camel-mqtt" rEQUIREDIF="(MQ_TYPE == 'MQTT')"/>
+      <importType mODULE="javax.transaction_1.1.1.v201105210645.jar" nAME="javax.transaction" rEQUIREDIF="(MQ_TYPE == 'WMQ')" urlPath="platform:/base/plugins/javax.transaction_1.1.1.v201105210645.jar"/>
+      <importType mODULE="camel-wmq-alldep-3.20.2.jar" nAME="talend-camel-wmq" rEQUIREDIF="(MQ_TYPE == 'WMQ_N')" urlPath="platform:/plugin/org.talend.libraries.camel.wmq.alldeps/lib/camel-wmq-alldep-3.20.2.jar" MVN="mvn:org.talend.libraries/camel-wmq-alldep-3.20.2/6.0.0"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cThrottler">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cThrottler/cThrottler_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cMulticast">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cMulticast/cMulticast_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cKafka">
+    <value originalFamilyName="Connectivity/Messaging" version="0.102" uriString="/components/cKafka/cKafka_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-kafka-alldep" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSConnection">
+    <value originalFamilyName="AWS|Connectivity" version="0.1" uriString="/components/cAWSConnection/cAWSConnection_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-connection" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSSQS">
+    <value originalFamilyName="AWS|Connectivity/Messaging" version="0.1" uriString="/components/cAWSSQS/cAWSSQS_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-sqs" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="aws-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/joda-time-2.11.1.jar" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAMQP">
+    <value originalFamilyName="Connectivity/Messaging|Connectivity/Internet of Things" version="0.102" uriString="/components/cAMQP/cAMQP_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cSQL">
+    <value originalFamilyName="Connectivity/Database" version="0.1" uriString="/components/cSQL/cSQL_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-jdbc-4.8.1.jar" nAME="camel-jdbc-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-jdbc-4.8.1.jar" MVN="mvn:org.apache.camel/camel-jdbc/4.8.1"/>
+      <importType mODULE="camel-sql-4.8.1.jar" nAME="camel-sql-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-sql-4.8.1.jar" MVN="mvn:org.apache.camel/camel-sql/4.8.1"/>
+      <importType mODULE="spring-jdbc-6.1.12.jar" nAME="spring-jdbc-6.1.12.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/spring-jdbc-6.1.12.jar" MVN="mvn:org.springframework/spring-jdbc/6.1.12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cPipesAndFilters">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cPipesAndFilters/cPipesAndFilters_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cDataset">
+    <value originalFamilyName="Testing" version="0.102" uriString="/components/cDataset/cDataset_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cLog">
+    <value originalFamilyName="Miscellaneous" version="0.102" uriString="/components/cLog/cLog_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cJsonValidator">
+    <value originalFamilyName="Data Quality" version="0.1" uriString="/components/cJsonValidator/cJsonValidator_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="jackson-providers" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="commons-lang3-3.8.1.jar" nAME="commons-lang3-3.8.1.jar" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:org.apache.commons/commons-lang3/3.8.1"/>
+      <importType mODULE="json-schema-validator-1.0.53.jar" nAME="json-schema-validator-1.0.53.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/json-schema-validator-1.0.53.jar" MVN="mvn:com.networknt/json-schema-validator/1.0.53"/>
+      <importType mODULE="camel-json-validator-4.8.1.jar" nAME="camel-json-validator-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-json-validator-4.8.1.jar" MVN="mvn:org.apache.camel/camel-json-validator/4.8.1"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cFtp">
+    <value originalFamilyName="Connectivity/Internet" version="0.102" uriString="/components/cFtp/cFtp_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-ftp" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cBeanRegister">
+    <value originalFamilyName="Custom" version="0.102" uriString="/components/cBeanRegister/cBeanRegister_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cRoutingSlip">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cRoutingSlip/cRoutingSlip_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cIntercept">
+    <value originalFamilyName="Exception Handling" version="0.102" uriString="/components/cIntercept/cIntercept_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="#LINK@CONNECTOR.ROUTE_WHEN.ROUTETYPE == 'groovy'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSetBody">
+    <value originalFamilyName="Core" version="0.102" uriString="/components/cSetBody/cSetBody_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+      <importType mODULE="jakarta.xml.soap-api-3.0.2.jar" nAME="jakarta.xml.soap-api-3.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.soap-api-3.0.2.jar" MVN="mvn:jakarta.xml.soap/jakarta.xml.soap-api/3.0.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cAggregate">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cAggregate/cAggregate_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-leveldb-alldep" rEQUIREDIF="REPOSITORY == 'LEVELDB'"/>
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cWMQ">
+    <value originalFamilyName="Connectivity/Messaging" version="0.102" uriString="/components/cWMQ/cWMQ_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cSQLConnection">
+    <value originalFamilyName="Connectivity/Database" version="0.1" uriString="/components/cSQLConnection/cSQLConnection_java.xml" pathSource="components" repositoryType="DATABASE:JDBC" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-jdbc-4.8.1.jar" nAME="camel-jdbc-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-jdbc-4.8.1.jar" MVN="mvn:org.apache.camel/camel-jdbc/4.8.1"/>
+      <importType mODULE="camel-sql-4.8.1.jar" nAME="camel-sql-4.8.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/camel-sql-4.8.1.jar" MVN="mvn:org.apache.camel/camel-sql/4.8.1"/>
+      <importType mODULE="commons-dbcp2-2.9.0.jar" nAME="commons-dbcp2-2.9.0.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/commons-dbcp2-2.9.0.jar" MVN="mvn:org.apache.commons/commons-dbcp2/2.9.0"/>
+      <importType mODULE="commons-pool2-2.11.1.jar" nAME="commons-pool2-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/commons-pool2-2.11.1.jar" MVN="mvn:org.apache.commons/commons-pool2/2.11.1"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cJsonWriter">
+    <value originalFamilyName="Transformation/Data Formats" version="0.1" uriString="/components/cJsonWriter/cJsonWriter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-gson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-gson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Gson'" MVN="mvn:org.talend.camel.libraries/camel-gson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jackson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jackson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Jackson'" MVN="mvn:org.talend.camel.libraries/camel-jackson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-fastjson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-fastjson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Fastjson'" MVN="mvn:org.talend.camel.libraries/camel-fastjson-alldep/4.8.1.R2023-12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cVM">
+    <value originalFamilyName="Core" version="0.1" uriString="/components/cVM/cVM_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cOnException">
+    <value originalFamilyName="Exception Handling" version="0.102" uriString="/components/cOnException/cOnException_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cLoadBalancer">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cLoadBalancer/cLoadBalancer_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="(STRATEGY == 'STICKY') AND (LANGUAGES == 'groovy')"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="(STRATEGY == 'STICKY') AND (LANGUAGES == 'jsonpath')"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="(STRATEGY == 'STICKY') AND (LANGUAGES == 'xquery')"/>
+      <importType mODULE="jakarta.xml.soap-api-3.0.2.jar" nAME="jakarta.xml.soap-api-3.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.soap-api-3.0.2.jar" MVN="mvn:jakarta.xml.soap/jakarta.xml.soap-api/3.0.2"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cTimer">
+    <value originalFamilyName="Orchestration" version="0.102" uriString="/components/cTimer/cTimer_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cJsonParser">
+    <value originalFamilyName="Transformation/Data Formats" version="0.1" uriString="/components/cJsonParser/cJsonParser_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULE="camel-gson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-gson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Gson'" MVN="mvn:org.talend.camel.libraries/camel-gson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jackson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jackson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Jackson'" MVN="mvn:org.talend.camel.libraries/camel-jackson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-fastjson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-fastjson" rEQUIREDIF="JSON_LIBRARY == 'org.apache.camel.model.dataformat.JsonLibrary.Fastjson'" MVN="mvn:org.talend.camel.libraries/camel-fastjson-alldep/4.8.1.R2023-12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cIdempotentConsumer">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cIdempotentConsumer/cIdempotentConsumer_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cFile">
+    <value originalFamilyName="Connectivity/File" version="0.102" uriString="/components/cFile/cFile_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cMessagingEndpoint">
+    <value originalFamilyName="Connectivity|Core" version="0.102" uriString="/components/cMessagingEndpoint/cMessagingEndpoint_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="commons-codec-1.15" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-codec/commons-codec/1.15"/>
+      <importType mODULE="commons-collections" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-collections/commons-collections/3.2.2"/>
+      <importType mODULE="commons-io" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-io/commons-io/2.11.0"/>
+      <importType mODULE="commons-lang" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-lang/commons-lang/2.6"/>
+      <importType mODULE="commons-pool" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-pool/commons-pool/1.6"/>
+      <importType mODULE="commons-net" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-net/commons-net/3.9.0"/>
+      <importType mODULE="camel-activemq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-activemq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ACTIVEMQ']" MVN="mvn:org.talend.camel.libraries/camel-activemq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-amqp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-amqp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AMQP']" MVN="mvn:org.talend.camel.libraries/camel-amqp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-any23-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-any23" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ANY23']" MVN="mvn:org.talend.camel.libraries/camel-any23-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-arangodb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-arangodb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ARANGODB']" MVN="mvn:org.talend.camel.libraries/camel-arangodb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-as2-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-as2" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AS2']" MVN="mvn:org.talend.camel.libraries/camel-as2-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-asn1-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-asn1" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ASN1']" MVN="mvn:org.talend.camel.libraries/camel-asn1-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-asterisk-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-asterisk" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ASTERISK']" MVN="mvn:org.talend.camel.libraries/camel-asterisk-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-atlasmap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-atlasmap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ATLASMAP']" MVN="mvn:org.talend.camel.libraries/camel-atlasmap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-atmos-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-atmos" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ATMOS']" MVN="mvn:org.talend.camel.libraries/camel-atmos-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-atmosphere-websocket-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-atmosphere-websocket" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ATMOSPHERE-WEBSOCKET']" MVN="mvn:org.talend.camel.libraries/camel-atmosphere-websocket-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-atom-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-atom" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ATOM']" MVN="mvn:org.talend.camel.libraries/camel-atom-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-attachments-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-attachments" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ATTACHMENTS']" MVN="mvn:org.talend.camel.libraries/camel-attachments-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-avro-rpc-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-avro-rpc" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AVRO-RPC']" MVN="mvn:org.talend.camel.libraries/camel-avro-rpc-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-avro-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-avro" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AVRO']" MVN="mvn:org.talend.camel.libraries/camel-avro-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-s3-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-s3" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-S3']" MVN="mvn:org.talend.camel.libraries/camel-aws2-s3-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-ses-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-ses" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-SES']" MVN="mvn:org.talend.camel.libraries/camel-aws2-ses-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-sns-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-sns" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-SNS']" MVN="mvn:org.talend.camel.libraries/camel-aws2-sns-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-sqs-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-sqs" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-SQS']" MVN="mvn:org.talend.camel.libraries/camel-aws2-sqs-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-sts-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-sts" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-STS']" MVN="mvn:org.talend.camel.libraries/camel-aws2-sts-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-mq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-mq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-MQ']" MVN="mvn:org.talend.camel.libraries/camel-aws2-mq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-iam-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-iam" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-IAM']" MVN="mvn:org.talend.camel.libraries/camel-aws2-iam-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-aws2-eks-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-aws2-eks" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AWS2-EKS']" MVN="mvn:org.talend.camel.libraries/camel-aws2-eks-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-azure-storage-blob-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-azure-storage-blob" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AZURE-STORAGE-BLOB']" MVN="mvn:org.talend.camel.libraries/camel-azure-storage-blob-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-azure-storage-queue-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-azure-storage-queue" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AZURE-STORAGE-QUEUE']" MVN="mvn:org.talend.camel.libraries/camel-azure-storage-queue-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-azure-storage-datalake-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-azure-storage-datalake" rEQUIREDIF="HOTLIBS.LIBPATH IN ['AZURE-STORAGE-DATALAKE']" MVN="mvn:org.talend.camel.libraries/camel-azure-storage-datalake-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-barcode-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-barcode" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BARCODE']" MVN="mvn:org.talend.camel.libraries/camel-barcode-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-base64-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-base64" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BASE64']" MVN="mvn:org.talend.camel.libraries/camel-base64-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-bean-validator-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-bean-validator" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BEAN-VALIDATOR']" MVN="mvn:org.talend.camel.libraries/camel-bean-validator-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-bean-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-bean" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BEAN']" MVN="mvn:org.talend.camel.libraries/camel-bean-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-bindy-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-bindy" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BINDY']" MVN="mvn:org.talend.camel.libraries/camel-bindy-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-bonita-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-bonita" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BONITA']" MVN="mvn:org.talend.camel.libraries/camel-bonita-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-box-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-box" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BOX']" MVN="mvn:org.talend.camel.libraries/camel-box-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-braintree-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-braintree" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BRAINTREE']" MVN="mvn:org.talend.camel.libraries/camel-braintree-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-browse-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-browse" rEQUIREDIF="HOTLIBS.LIBPATH IN ['BROWSE']" MVN="mvn:org.talend.camel.libraries/camel-browse-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-caffeine-lrucache-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-caffeine-lrucache" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CAFFEINE-LRUCACHE']" MVN="mvn:org.talend.camel.libraries/camel-caffeine-lrucache-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-caffeine-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-caffeine" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CAFFEINE']" MVN="mvn:org.talend.camel.libraries/camel-caffeine-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cassandraql-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cassandraql" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CASSANDRAQL']" MVN="mvn:org.talend.camel.libraries/camel-cassandraql-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cbor-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cbor" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CBOR']" MVN="mvn:org.talend.camel.libraries/camel-cbor-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cdi-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cdi" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CDI']" MVN="mvn:org.talend.camel.libraries/camel-cdi-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-chatscript-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-chatscript" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CHATSCRIPT']" MVN="mvn:org.talend.camel.libraries/camel-chatscript-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-chunk-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-chunk" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CHUNK']" MVN="mvn:org.talend.camel.libraries/camel-chunk-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cm-sms-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cm-sms" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CM-SMS']" MVN="mvn:org.talend.camel.libraries/camel-cm-sms-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cmis-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cmis" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CMIS']" MVN="mvn:org.talend.camel.libraries/camel-cmis-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-coap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-coap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['COAP']" MVN="mvn:org.talend.camel.libraries/camel-coap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cometd-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cometd" rEQUIREDIF="HOTLIBS.LIBPATH IN ['COMETD']" MVN="mvn:org.talend.camel.libraries/camel-cometd-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-consul-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-consul" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CONSUL']" MVN="mvn:org.talend.camel.libraries/camel-consul-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-controlbus-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-controlbus" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CONTROLBUS']" MVN="mvn:org.talend.camel.libraries/camel-controlbus-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-corda-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-corda" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CORDA']" MVN="mvn:org.talend.camel.libraries/camel-corda-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-couchbase-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-couchbase" rEQUIREDIF="HOTLIBS.LIBPATH IN ['COUCHBASE']" MVN="mvn:org.talend.camel.libraries/camel-couchbase-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-couchdb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-couchdb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['COUCHDB']" MVN="mvn:org.talend.camel.libraries/camel-couchdb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cron-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cron" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CRON']" MVN="mvn:org.talend.camel.libraries/camel-cron-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-crypto-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-crypto" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CRYPTO']" MVN="mvn:org.talend.camel.libraries/camel-crypto-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-csimple-joor-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-csimple-joor" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CSIMPLE-JOOR']" MVN="mvn:org.talend.camel.libraries/camel-csimple-joor-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-csv-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-csv" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CSV']" MVN="mvn:org.talend.camel.libraries/camel-csv-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-cxf-transport-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-cxf-transport" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CXF-TRANSPORT']" MVN="mvn:org.talend.camel.libraries/camel-cxf-transport-alldep/4.8.1.R2023-12"/>
+      <importType mODULEGROUP="camel-cxf-rest" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CXF']"/>
+      <importType mODULEGROUP="camel-cxf-soap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['CXF']"/>
+      <importType mODULE="camel-dataformat-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dataformat" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DATAFORMAT']" MVN="mvn:org.talend.camel.libraries/camel-dataformat-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-dataset-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dataset" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DATASET']" MVN="mvn:org.talend.camel.libraries/camel-dataset-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-datasonnet-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-datasonnet" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DATASONNET']" MVN="mvn:org.talend.camel.libraries/camel-datasonnet-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-digitalocean-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-digitalocean" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DIGITALOCEAN']" MVN="mvn:org.talend.camel.libraries/camel-digitalocean-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-direct-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-direct" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DIRECT']" MVN="mvn:org.talend.camel.libraries/camel-direct-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-directvm-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-directvm" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DIRECTVM']" MVN="mvn:org.talend.camel.libraries/camel-directvm-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-disruptor-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-disruptor" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DISRUPTOR']" MVN="mvn:org.talend.camel.libraries/camel-disruptor-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-djl-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-djl" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DJL']" MVN="mvn:org.talend.camel.libraries/camel-djl-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-dns-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dns" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DNS']" MVN="mvn:org.talend.camel.libraries/camel-dns-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-docker-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-docker" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DOCKER']" MVN="mvn:org.talend.camel.libraries/camel-docker-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-dozer-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dozer" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DOZER']" MVN="mvn:org.talend.camel.libraries/camel-dozer-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-drill-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-drill" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DRILL']" MVN="mvn:org.talend.camel.libraries/camel-drill-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-dropbox-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dropbox" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DROPBOX']" MVN="mvn:org.talend.camel.libraries/camel-dropbox-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-dynamic-router-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-dynamic-router" rEQUIREDIF="HOTLIBS.LIBPATH IN ['DYNAMIC-ROUTER']" MVN="mvn:org.talend.camel.libraries/camel-dynamic-router-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ehcache-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ehcache" rEQUIREDIF="HOTLIBS.LIBPATH IN ['EHCACHE']" MVN="mvn:org.talend.camel.libraries/camel-ehcache-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-elasticsearch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-elasticsearch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ELASTICSEARCH']" MVN="mvn:org.talend.camel.libraries/camel-elasticsearch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-elasticsearch-rest-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-elasticsearch-rest" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ELASTICSEARCH-REST']" MVN="mvn:org.talend.camel.libraries/camel-elasticsearch-rest-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-elytron-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-elytron" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ELYTRON']" MVN="mvn:org.talend.camel.libraries/camel-elytron-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-etcd3-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-etcd3" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ETCD3']" MVN="mvn:org.talend.camel.libraries/camel-etcd3-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-exec-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-exec" rEQUIREDIF="HOTLIBS.LIBPATH IN ['EXEC']" MVN="mvn:org.talend.camel.libraries/camel-exec-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-facebook-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-facebook" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FACEBOOK']" MVN="mvn:org.talend.camel.libraries/camel-facebook-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-fastjson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-fastjson" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FASTJSON']" MVN="mvn:org.talend.camel.libraries/camel-fastjson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-fhir-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-fhir" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FHIR']" MVN="mvn:org.talend.camel.libraries/camel-fhir-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-file-watch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-file-watch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FILE-WATCH']" MVN="mvn:org.talend.camel.libraries/camel-file-watch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-file-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-file" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FILE']" MVN="mvn:org.talend.camel.libraries/camel-file-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-flatpack-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-flatpack" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FLATPACK']" MVN="mvn:org.talend.camel.libraries/camel-flatpack-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-flink-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-flink" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FLINK']" MVN="mvn:org.talend.camel.libraries/camel-flink-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-fop-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-fop" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FOP']" MVN="mvn:org.talend.camel.libraries/camel-fop-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-freemarker-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-freemarker" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FREEMARKER']" MVN="mvn:org.talend.camel.libraries/camel-freemarker-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ftp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ftp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['FTP']" MVN="mvn:org.talend.camel.libraries/camel-ftp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-geocoder-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-geocoder" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GEOCODER']" MVN="mvn:org.talend.camel.libraries/camel-geocoder-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-git-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-git" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GIT']" MVN="mvn:org.talend.camel.libraries/camel-git-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-github-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-github" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GITHUB']" MVN="mvn:org.talend.camel.libraries/camel-github-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-bigquery-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-bigquery" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-BIGQUERY']" MVN="mvn:org.talend.camel.libraries/camel-google-bigquery-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-calendar-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-calendar" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-CALENDAR']" MVN="mvn:org.talend.camel.libraries/camel-google-calendar-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-drive-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-drive" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-DRIVE']" MVN="mvn:org.talend.camel.libraries/camel-google-drive-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-functions-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-functions" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-FUNCTIONS']" MVN="mvn:org.talend.camel.libraries/camel-google-functions-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-mail-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-mail" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-MAIL']" MVN="mvn:org.talend.camel.libraries/camel-google-mail-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-pubsub-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-pubsub" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-PUBSUB']" MVN="mvn:org.talend.camel.libraries/camel-google-pubsub-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-sheets-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-sheets" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-SHEETS']" MVN="mvn:org.talend.camel.libraries/camel-google-sheets-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-google-storage-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-google-storage" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GOOGLE-STORAGE']" MVN="mvn:org.talend.camel.libraries/camel-google-storage-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-gora-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-gora" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GORA']" MVN="mvn:org.talend.camel.libraries/camel-gora-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-grape-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-grape" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GRAPE']" MVN="mvn:org.talend.camel.libraries/camel-grape-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-graphql-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-graphql" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GRAPHQL']" MVN="mvn:org.talend.camel.libraries/camel-graphql-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-grok-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-grok" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GROK']" MVN="mvn:org.talend.camel.libraries/camel-grok-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-groovy-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-groovy" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GROOVY']" MVN="mvn:org.talend.camel.libraries/camel-groovy-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-grpc-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-grpc" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GRPC']" MVN="mvn:org.talend.camel.libraries/camel-grpc-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-gson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-gson" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GSON']" MVN="mvn:org.talend.camel.libraries/camel-gson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-guava-eventbus-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-guava-eventbus" rEQUIREDIF="HOTLIBS.LIBPATH IN ['GUAVA-EVENTBUS']" MVN="mvn:org.talend.camel.libraries/camel-guava-eventbus-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-hashicorp-vault-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-hashicorp-vault" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HASHICORP-VAULT']" MVN="mvn:org.talend.camel.libraries/camel-hashicorp-vault-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-hazelcast-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-hazelcast" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HAZELCAST']" MVN="mvn:org.talend.camel.libraries/camel-hazelcast-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-hbase-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-hbase" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HBASE']" MVN="mvn:org.talend.camel.libraries/camel-hbase-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-hdfs-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-hdfs" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HDFS']" MVN="mvn:org.talend.camel.libraries/camel-hdfs-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-headersmap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-headersmap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HEADERSMAP']" MVN="mvn:org.talend.camel.libraries/camel-headersmap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-hl7-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-hl7" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HL7']" MVN="mvn:org.talend.camel.libraries/camel-hl7-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-http-base-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-http-base" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HTTP-BASE']" MVN="mvn:org.talend.camel.libraries/camel-http-base-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-http-common-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-http-common" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HTTP-COMMON']" MVN="mvn:org.talend.camel.libraries/camel-http-common-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-http-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-http" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HTTP']" MVN="mvn:org.talend.camel.libraries/camel-http-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-huaweicloud-smn-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-huaweicloud-smn" rEQUIREDIF="HOTLIBS.LIBPATH IN ['HUAWEICLOUD-SMN']" MVN="mvn:org.talend.camel.libraries/camel-huaweicloud-smn-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ical-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ical" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ICAL']" MVN="mvn:org.talend.camel.libraries/camel-ical-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-iec60870-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-iec60870" rEQUIREDIF="HOTLIBS.LIBPATH IN ['IEC60870']" MVN="mvn:org.talend.camel.libraries/camel-iec60870-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ignite-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ignite" rEQUIREDIF="HOTLIBS.LIBPATH IN ['IGNITE']" MVN="mvn:org.talend.camel.libraries/camel-ignite-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-infinispan-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-infinispan" rEQUIREDIF="HOTLIBS.LIBPATH IN ['INFINISPAN']" MVN="mvn:org.talend.camel.libraries/camel-infinispan-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-influxdb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-influxdb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['INFLUXDB']" MVN="mvn:org.talend.camel.libraries/camel-influxdb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-influxdb2-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-influxdb2" rEQUIREDIF="HOTLIBS.LIBPATH IN ['INFLUXDB2']" MVN="mvn:org.talend.camel.libraries/camel-influxdb2-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-irc-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-irc" rEQUIREDIF="HOTLIBS.LIBPATH IN ['IRC']" MVN="mvn:org.talend.camel.libraries/camel-irc-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ironmq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ironmq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['IRONMQ']" MVN="mvn:org.talend.camel.libraries/camel-ironmq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jackson-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jackson" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JACKSON']" MVN="mvn:org.talend.camel.libraries/camel-jackson-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jacksonxml-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jacksonxml" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JACKSONXML']" MVN="mvn:org.talend.camel.libraries/camel-jacksonxml-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jasypt-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jasypt" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JASYPT']" MVN="mvn:org.talend.camel.libraries/camel-jasypt-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jaxb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jaxb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JAXB']" MVN="mvn:org.talend.camel.libraries/camel-jaxb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jbpm-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jbpm" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JBPM']" MVN="mvn:org.talend.camel.libraries/camel-jbpm-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jcache-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jcache" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JCACHE']" MVN="mvn:org.talend.camel.libraries/camel-jcache-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jclouds-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jclouds" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JCLOUDS']" MVN="mvn:org.talend.camel.libraries/camel-jclouds-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jcr-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jcr" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JCR']" MVN="mvn:org.talend.camel.libraries/camel-jcr-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jdbc-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jdbc" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JDBC']" MVN="mvn:org.talend.camel.libraries/camel-jdbc-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jetty-common-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jetty-common" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JETTY-COMMON']" MVN="mvn:org.talend.camel.libraries/camel-jetty-common-alldep/4.8.1.R2023-12"/>
+      <importType mODULEGROUP="camel-jetty" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JETTY']"/>
+      <importType mODULE="camel-jfr-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jfr" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JFR']" MVN="mvn:org.talend.camel.libraries/camel-jfr-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jgroups-raft-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jgroups-raft" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JGROUPS-RAFT']" MVN="mvn:org.talend.camel.libraries/camel-jgroups-raft-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jgroups-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jgroups" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JGROUPS']" MVN="mvn:org.talend.camel.libraries/camel-jgroups-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jira-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jira" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JIRA']" MVN="mvn:org.talend.camel.libraries/camel-jira-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jms-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jms" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JMS']" MVN="mvn:org.talend.camel.libraries/camel-jms-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jmx-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jmx" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JMX']" MVN="mvn:org.talend.camel.libraries/camel-jmx-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-johnzon-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-johnzon" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JOHNZON']" MVN="mvn:org.talend.camel.libraries/camel-johnzon-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jolt-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jolt" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JOLT']" MVN="mvn:org.talend.camel.libraries/camel-jolt-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jooq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jooq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JOOQ']" MVN="mvn:org.talend.camel.libraries/camel-jooq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-joor-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-joor" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JOOR']" MVN="mvn:org.talend.camel.libraries/camel-joor-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jpa-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jpa" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JPA']" MVN="mvn:org.talend.camel.libraries/camel-jpa-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jsch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jsch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSCH']" MVN="mvn:org.talend.camel.libraries/camel-jsch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jslt-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jslt" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSLT']" MVN="mvn:org.talend.camel.libraries/camel-jslt-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-json-patch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-json-patch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSON-PATCH']" MVN="mvn:org.talend.camel.libraries/camel-json-patch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-json-validator-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-json-validator" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSON-VALIDATOR']" MVN="mvn:org.talend.camel.libraries/camel-json-validator-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jsonapi-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jsonapi" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSONAPI']" MVN="mvn:org.talend.camel.libraries/camel-jsonapi-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jsonata-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jsonata" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSONATA']" MVN="mvn:org.talend.camel.libraries/camel-jsonata-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jsonb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jsonb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSONB']" MVN="mvn:org.talend.camel.libraries/camel-jsonb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jsonpath-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jsonpath" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JSONPATH']" MVN="mvn:org.talend.camel.libraries/camel-jsonpath-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jt400-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jt400" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JT400']" MVN="mvn:org.talend.camel.libraries/camel-jt400-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-jta-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-jta" rEQUIREDIF="HOTLIBS.LIBPATH IN ['JTA']" MVN="mvn:org.talend.camel.libraries/camel-jta-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-kafka-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-kafka" rEQUIREDIF="HOTLIBS.LIBPATH IN ['KAFKA']" MVN="mvn:org.talend.camel.libraries/camel-kafka-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-kamelet-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-kamelet" rEQUIREDIF="HOTLIBS.LIBPATH IN ['KAMELET']" MVN="mvn:org.talend.camel.libraries/camel-kamelet-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-knative-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-knative" rEQUIREDIF="HOTLIBS.LIBPATH IN ['KNATIVE']" MVN="mvn:org.talend.camel.libraries/camel-knative-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-kubernetes-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-kubernetes" rEQUIREDIF="HOTLIBS.LIBPATH IN ['KUBERNETES']" MVN="mvn:org.talend.camel.libraries/camel-kubernetes-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-kudu-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-kudu" rEQUIREDIF="HOTLIBS.LIBPATH IN ['KUDU']" MVN="mvn:org.talend.camel.libraries/camel-kudu-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-language-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-language" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LANGUAGE']" MVN="mvn:org.talend.camel.libraries/camel-language-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ldap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ldap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LDAP']" MVN="mvn:org.talend.camel.libraries/camel-ldap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ldif-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ldif" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LDIF']" MVN="mvn:org.talend.camel.libraries/camel-ldif-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-leveldb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-leveldb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LEVELDB']" MVN="mvn:org.talend.camel.libraries/camel-leveldb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-log-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-log" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LOG']" MVN="mvn:org.talend.camel.libraries/camel-log-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-lra-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-lra" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LRA']" MVN="mvn:org.talend.camel.libraries/camel-lra-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-lucene-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-lucene" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LUCENE']" MVN="mvn:org.talend.camel.libraries/camel-lucene-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-lumberjack-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-lumberjack" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LUMBERJACK']" MVN="mvn:org.talend.camel.libraries/camel-lumberjack-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-lzf-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-lzf" rEQUIREDIF="HOTLIBS.LIBPATH IN ['LZF']" MVN="mvn:org.talend.camel.libraries/camel-lzf-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mail-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mail" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MAIL']" MVN="mvn:org.talend.camel.libraries/camel-mail-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mapstruct-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mapstruct" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MAPSTRUCT']" MVN="mvn:org.talend.camel.libraries/camel-mapstruct-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-master-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-master" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MASTER']" MVN="mvn:org.talend.camel.libraries/camel-master-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-metrics-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-metrics" rEQUIREDIF="HOTLIBS.LIBPATH IN ['METRICS']" MVN="mvn:org.talend.camel.libraries/camel-metrics-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-micrometer-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-micrometer" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MICROMETER']" MVN="mvn:org.talend.camel.libraries/camel-micrometer-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-milo-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-milo" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MILO']" MVN="mvn:org.talend.camel.libraries/camel-milo-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mina-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mina" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MINA']" MVN="mvn:org.talend.camel.libraries/camel-mina-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-minio-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-minio" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MINIO']" MVN="mvn:org.talend.camel.libraries/camel-minio-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mllp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mllp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MLLP']" MVN="mvn:org.talend.camel.libraries/camel-mllp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mock-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mock" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MOCK']" MVN="mvn:org.talend.camel.libraries/camel-mock-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mongodb-gridfs-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mongodb-gridfs" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MONGODB-GRIDFS']" MVN="mvn:org.talend.camel.libraries/camel-mongodb-gridfs-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mongodb-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mongodb" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MONGODB']" MVN="mvn:org.talend.camel.libraries/camel-mongodb-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mustache-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mustache" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MUSTACHE']" MVN="mvn:org.talend.camel.libraries/camel-mustache-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mvel-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mvel" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MVEL']" MVN="mvn:org.talend.camel.libraries/camel-mvel-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-mybatis-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-mybatis" rEQUIREDIF="HOTLIBS.LIBPATH IN ['MYBATIS']" MVN="mvn:org.talend.camel.libraries/camel-mybatis-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-nats-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-nats" rEQUIREDIF="HOTLIBS.LIBPATH IN ['NATS']" MVN="mvn:org.talend.camel.libraries/camel-nats-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-netty-http-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-netty-http" rEQUIREDIF="HOTLIBS.LIBPATH IN ['NETTY-HTTP']" MVN="mvn:org.talend.camel.libraries/camel-netty-http-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-netty-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-netty" rEQUIREDIF="HOTLIBS.LIBPATH IN ['NETTY']" MVN="mvn:org.talend.camel.libraries/camel-netty-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-nitrite-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-nitrite" rEQUIREDIF="HOTLIBS.LIBPATH IN ['NITRITE']" MVN="mvn:org.talend.camel.libraries/camel-nitrite-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-oaipmh-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-oaipmh" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OAIPMH']" MVN="mvn:org.talend.camel.libraries/camel-oaipmh-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ognl-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ognl" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OGNL']" MVN="mvn:org.talend.camel.libraries/camel-ognl-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-olingo2-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-olingo2" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OLINGO2']" MVN="mvn:org.talend.camel.libraries/camel-olingo2-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-olingo4-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-olingo4" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OLINGO4']" MVN="mvn:org.talend.camel.libraries/camel-olingo4-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-openapi-java-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-openapi-java" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OPENAPI-JAVA']" MVN="mvn:org.talend.camel.libraries/camel-openapi-java-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-openstack-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-openstack" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OPENSTACK']" MVN="mvn:org.talend.camel.libraries/camel-openstack-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-opentelemetry-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-opentelemetry" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OPENTELEMETRY']" MVN="mvn:org.talend.camel.libraries/camel-opentelemetry-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-opentracing-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-opentracing" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OPENTRACING']" MVN="mvn:org.talend.camel.libraries/camel-opentracing-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-optaplanner-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-optaplanner" rEQUIREDIF="HOTLIBS.LIBPATH IN ['OPTAPLANNER']" MVN="mvn:org.talend.camel.libraries/camel-optaplanner-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-paho-mqtt5-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-paho-mqtt5" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PAHO-MQTT5']" MVN="mvn:org.talend.camel.libraries/camel-paho-mqtt5-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-paho-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-paho" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PAHO']" MVN="mvn:org.talend.camel.libraries/camel-paho-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-pdf-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-pdf" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PDF']" MVN="mvn:org.talend.camel.libraries/camel-pdf-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-pg-replication-slot-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-pg-replication-slot" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PG-REPLICATION-SLOT']" MVN="mvn:org.talend.camel.libraries/camel-pg-replication-slot-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-pgevent-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-pgevent" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PGEVENT']" MVN="mvn:org.talend.camel.libraries/camel-pgevent-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-platform-http-vertx-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-platform-http-vertx" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PLATFORM-HTTP-VERTX']" MVN="mvn:org.talend.camel.libraries/camel-platform-http-vertx-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-platform-http-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-platform-http" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PLATFORM-HTTP']" MVN="mvn:org.talend.camel.libraries/camel-platform-http-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-plc4x-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-plc4x" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PLC4X']" MVN="mvn:org.talend.camel.libraries/camel-plc4x-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-printer-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-printer" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PRINTER']" MVN="mvn:org.talend.camel.libraries/camel-printer-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-protobuf-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-protobuf" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PROTOBUF']" MVN="mvn:org.talend.camel.libraries/camel-protobuf-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-pubnub-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-pubnub" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PUBNUB']" MVN="mvn:org.talend.camel.libraries/camel-pubnub-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-pulsar-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-pulsar" rEQUIREDIF="HOTLIBS.LIBPATH IN ['PULSAR']" MVN="mvn:org.talend.camel.libraries/camel-pulsar-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-quartz-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-quartz" rEQUIREDIF="HOTLIBS.LIBPATH IN ['QUARTZ']" MVN="mvn:org.talend.camel.libraries/camel-quartz-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-quickfix-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-quickfix" rEQUIREDIF="HOTLIBS.LIBPATH IN ['QUICKFIX']" MVN="mvn:org.talend.camel.libraries/camel-quickfix-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rabbitmq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rabbitmq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['RABBITMQ']" MVN="mvn:org.talend.camel.libraries/camel-rabbitmq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-reactive-executor-vertx-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-reactive-executor-vertx" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REACTIVE-EXECUTOR-VERTX']" MVN="mvn:org.talend.camel.libraries/camel-reactive-executor-vertx-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-reactive-streams-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-reactive-streams" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REACTIVE-STREAMS']" MVN="mvn:org.talend.camel.libraries/camel-reactive-streams-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-reactor-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-reactor" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REACTOR']" MVN="mvn:org.talend.camel.libraries/camel-reactor-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-redis-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-redis" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REDIS']" MVN="mvn:org.talend.camel.libraries/camel-redis-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ref-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ref" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REF']" MVN="mvn:org.talend.camel.libraries/camel-ref-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-resilience4j-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-resilience4j" rEQUIREDIF="HOTLIBS.LIBPATH IN ['RESILIENCE4J']" MVN="mvn:org.talend.camel.libraries/camel-resilience4j-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rest-openapi-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rest-openapi" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REST-OPENAPI']" MVN="mvn:org.talend.camel.libraries/camel-rest-openapi-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rest-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rest" rEQUIREDIF="HOTLIBS.LIBPATH IN ['REST']" MVN="mvn:org.talend.camel.libraries/camel-rest-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-resteasy-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-resteasy" rEQUIREDIF="HOTLIBS.LIBPATH IN ['RESTEASY']" MVN="mvn:org.talend.camel.libraries/camel-resteasy-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-robotframework-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-robotframework" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ROBOTFRAMEWORK']" MVN="mvn:org.talend.camel.libraries/camel-robotframework-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rocketmq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rocketmq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ROCKETMQ']" MVN="mvn:org.talend.camel.libraries/camel-rocketmq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rss-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rss" rEQUIREDIF="HOTLIBS.LIBPATH IN ['RSS']" MVN="mvn:org.talend.camel.libraries/camel-rss-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-rxjava-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-rxjava" rEQUIREDIF="HOTLIBS.LIBPATH IN ['RXJAVA']" MVN="mvn:org.talend.camel.libraries/camel-rxjava-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-saga-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-saga" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SAGA']" MVN="mvn:org.talend.camel.libraries/camel-saga-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-salesforce-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-salesforce" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SALESFORCE']" MVN="mvn:org.talend.camel.libraries/camel-salesforce-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-sap-netweaver-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-sap-netweaver" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SAP-NETWEAVER']" MVN="mvn:org.talend.camel.libraries/camel-sap-netweaver-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-saxon-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-saxon" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SAXON']" MVN="mvn:org.talend.camel.libraries/camel-saxon-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-scheduler-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-scheduler" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SCHEDULER']" MVN="mvn:org.talend.camel.libraries/camel-scheduler-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-schematron-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-schematron" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SCHEMATRON']" MVN="mvn:org.talend.camel.libraries/camel-schematron-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-seda-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-seda" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SEDA']" MVN="mvn:org.talend.camel.libraries/camel-seda-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-service-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-service" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SERVICE']" MVN="mvn:org.talend.camel.libraries/camel-service-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-servicenow-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-servicenow" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SERVICENOW']" MVN="mvn:org.talend.camel.libraries/camel-servicenow-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-servlet-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-servlet" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SERVLET']" MVN="mvn:org.talend.camel.libraries/camel-servlet-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-shiro-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-shiro" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SHIRO']" MVN="mvn:org.talend.camel.libraries/camel-shiro-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-sjms-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-sjms" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SJMS']" MVN="mvn:org.talend.camel.libraries/camel-sjms-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-sjms2-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-sjms2" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SJMS2']" MVN="mvn:org.talend.camel.libraries/camel-sjms2-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-slack-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-slack" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SLACK']" MVN="mvn:org.talend.camel.libraries/camel-slack-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-smpp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-smpp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SMPP']" MVN="mvn:org.talend.camel.libraries/camel-smpp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-snakeyaml-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-snakeyaml" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SNAKEYAML']" MVN="mvn:org.talend.camel.libraries/camel-snakeyaml-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-snmp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-snmp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SNMP']" MVN="mvn:org.talend.camel.libraries/camel-snmp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-soap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-soap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SOAP']" MVN="mvn:org.talend.camel.libraries/camel-soap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-solr-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-solr" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SOLR']" MVN="mvn:org.talend.camel.libraries/camel-solr-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spark-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spark" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPARK']" MVN="mvn:org.talend.camel.libraries/camel-spark-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-splunk-hec-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-splunk-hec" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPLUNK-HEC']" MVN="mvn:org.talend.camel.libraries/camel-splunk-hec-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-splunk-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-splunk" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPLUNK']" MVN="mvn:org.talend.camel.libraries/camel-splunk-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-batch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-batch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-BATCH']" MVN="mvn:org.talend.camel.libraries/camel-spring-batch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-integration-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-integration" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-INTEGRATION']" MVN="mvn:org.talend.camel.libraries/camel-spring-integration-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-jdbc-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-jdbc" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-JDBC']" MVN="mvn:org.talend.camel.libraries/camel-spring-jdbc-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-ldap-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-ldap" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-LDAP']" MVN="mvn:org.talend.camel.libraries/camel-spring-ldap-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-main-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-main" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-MAIN']" MVN="mvn:org.talend.camel.libraries/camel-spring-main-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-rabbitmq-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-rabbitmq" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-RABBITMQ']" MVN="mvn:org.talend.camel.libraries/camel-spring-rabbitmq-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-redis-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-redis" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-REDIS']" MVN="mvn:org.talend.camel.libraries/camel-spring-redis-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-security-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-security" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-SECURITY']" MVN="mvn:org.talend.camel.libraries/camel-spring-security-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-ws-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-ws" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-WS']" MVN="mvn:org.talend.camel.libraries/camel-spring-ws-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-xml-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring-xml" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING-XML']" MVN="mvn:org.talend.camel.libraries/camel-spring-xml-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-spring-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-spring" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SPRING']" MVN="mvn:org.talend.camel.libraries/camel-spring-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-sql-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-sql" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SQL']" MVN="mvn:org.talend.camel.libraries/camel-sql-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-ssh-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-ssh" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SSH']" MVN="mvn:org.talend.camel.libraries/camel-ssh-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stax-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stax" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STAX']" MVN="mvn:org.talend.camel.libraries/camel-stax-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stitch-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stitch" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STITCH']" MVN="mvn:org.talend.camel.libraries/camel-stitch-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stomp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stomp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STOMP']" MVN="mvn:org.talend.camel.libraries/camel-stomp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stream-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stream" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STREAM']" MVN="mvn:org.talend.camel.libraries/camel-stream-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stringtemplate-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stringtemplate" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STRINGTEMPLATE']" MVN="mvn:org.talend.camel.libraries/camel-stringtemplate-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-stub-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-stub" rEQUIREDIF="HOTLIBS.LIBPATH IN ['STUB']" MVN="mvn:org.talend.camel.libraries/camel-stub-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-syslog-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-syslog" rEQUIREDIF="HOTLIBS.LIBPATH IN ['SYSLOG']" MVN="mvn:org.talend.camel.libraries/camel-syslog-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-tarfile-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-tarfile" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TARFILE']" MVN="mvn:org.talend.camel.libraries/camel-tarfile-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-telegram-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-telegram" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TELEGRAM']" MVN="mvn:org.talend.camel.libraries/camel-telegram-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-test-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-test" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TEST']" MVN="mvn:org.talend.camel.libraries/camel-test-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-threadpoolfactory-vertx-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-threadpoolfactory-vertx" rEQUIREDIF="HOTLIBS.LIBPATH IN ['THREADPOOLFACTORY-VERTX']" MVN="mvn:org.talend.camel.libraries/camel-threadpoolfactory-vertx-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-thrift-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-thrift" rEQUIREDIF="HOTLIBS.LIBPATH IN ['THRIFT']" MVN="mvn:org.talend.camel.libraries/camel-thrift-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-tika-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-tika" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TIKA']" MVN="mvn:org.talend.camel.libraries/camel-tika-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-timer-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-timer" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TIMER']" MVN="mvn:org.talend.camel.libraries/camel-timer-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-tracing-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-tracing" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TRACING']" MVN="mvn:org.talend.camel.libraries/camel-tracing-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-twilio-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-twilio" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TWILIO']" MVN="mvn:org.talend.camel.libraries/camel-twilio-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-twitter-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-twitter" rEQUIREDIF="HOTLIBS.LIBPATH IN ['TWITTER']" MVN="mvn:org.talend.camel.libraries/camel-twitter-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-undertow-spring-security-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-undertow-spring-security" rEQUIREDIF="HOTLIBS.LIBPATH IN ['UNDERTOW-SPRING-SECURITY']" MVN="mvn:org.talend.camel.libraries/camel-undertow-spring-security-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-undertow-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-undertow" rEQUIREDIF="HOTLIBS.LIBPATH IN ['UNDERTOW']" MVN="mvn:org.talend.camel.libraries/camel-undertow-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-univocity-parsers-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-univocity-parsers" rEQUIREDIF="HOTLIBS.LIBPATH IN ['UNIVOCITY-PARSERS']" MVN="mvn:org.talend.camel.libraries/camel-univocity-parsers-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-validator-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-validator" rEQUIREDIF="HOTLIBS.LIBPATH IN ['VALIDATOR']" MVN="mvn:org.talend.camel.libraries/camel-validator-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-velocity-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-velocity" rEQUIREDIF="HOTLIBS.LIBPATH IN ['VELOCITY']" MVN="mvn:org.talend.camel.libraries/camel-velocity-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-vertx-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-vertx" rEQUIREDIF="HOTLIBS.LIBPATH IN ['VERTX']" MVN="mvn:org.talend.camel.libraries/camel-vertx-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-vm-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-vm" rEQUIREDIF="HOTLIBS.LIBPATH IN ['VM']" MVN="mvn:org.talend.camel.libraries/camel-vm-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-weather-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-weather" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WEATHER']" MVN="mvn:org.talend.camel.libraries/camel-weather-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-web3j-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-web3j" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WEB3J']" MVN="mvn:org.talend.camel.libraries/camel-web3j-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-webhook-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-webhook" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WEBHOOK']" MVN="mvn:org.talend.camel.libraries/camel-webhook-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-websocket-jsr356-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-websocket-jsr356" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WEBSOCKET-JSR356']" MVN="mvn:org.talend.camel.libraries/camel-websocket-jsr356-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-websocket-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-websocket" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WEBSOCKET']" MVN="mvn:org.talend.camel.libraries/camel-websocket-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-whatsapp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-whatsapp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WHATSAPP']" MVN="mvn:org.talend.camel.libraries/camel-whatsapp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-wordpress-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-wordpress" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WORDPRESS']" MVN="mvn:org.talend.camel.libraries/camel-wordpress-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-workday-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-workday" rEQUIREDIF="HOTLIBS.LIBPATH IN ['WORKDAY']" MVN="mvn:org.talend.camel.libraries/camel-workday-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xchange-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xchange" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XCHANGE']" MVN="mvn:org.talend.camel.libraries/camel-xchange-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xj-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xj" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XJ']" MVN="mvn:org.talend.camel.libraries/camel-xj-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xmlsecurity-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xmlsecurity" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XMLSECURITY']" MVN="mvn:org.talend.camel.libraries/camel-xmlsecurity-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xmpp-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xmpp" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XMPP']" MVN="mvn:org.talend.camel.libraries/camel-xmpp-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xpath-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xpath" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XPATH']" MVN="mvn:org.talend.camel.libraries/camel-xpath-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xslt-saxon-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xslt-saxon" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XSLT-SAXON']" MVN="mvn:org.talend.camel.libraries/camel-xslt-saxon-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xslt-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xslt" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XSLT']" MVN="mvn:org.talend.camel.libraries/camel-xslt-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-xstream-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-xstream" rEQUIREDIF="HOTLIBS.LIBPATH IN ['XSTREAM']" MVN="mvn:org.talend.camel.libraries/camel-xstream-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zendesk-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zendesk" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZENDESK']" MVN="mvn:org.talend.camel.libraries/camel-zendesk-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zip-deflater-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zip-deflater" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZIP-DEFLATER']" MVN="mvn:org.talend.camel.libraries/camel-zip-deflater-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zipfile-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zipfile" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZIPFILE']" MVN="mvn:org.talend.camel.libraries/camel-zipfile-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zipkin-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zipkin" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZIPKIN']" MVN="mvn:org.talend.camel.libraries/camel-zipkin-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zookeeper-master-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zookeeper-master" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZOOKEEPER-MASTER']" MVN="mvn:org.talend.camel.libraries/camel-zookeeper-master-alldep/4.8.1.R2023-12"/>
+      <importType mODULE="camel-zookeeper-alldep-4.8.1.R2023-12.jar" nAME="talend-camel-zookeeper" rEQUIREDIF="HOTLIBS.LIBPATH IN ['ZOOKEEPER']" MVN="mvn:org.talend.camel.libraries/camel-zookeeper-alldep/4.8.1.R2023-12"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cSOAP">
+    <value originalFamilyName="Connectivity/Services" pluginExtension="org.talend.designer.camel.components.localprovider" version="0.102" uriString="/components/cSOAP/cSOAP_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-cxf-soap" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="cxf-rt-rs-service-description" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="locator" rEQUIREDIF="(ENABLE_SL == 'true') OR ((ENABLE_REGISTRY == 'true') AND (IS_STUDIO_EE_VERSION == 'true') AND ((DATAFORMAT == 'POJO') OR ( DATAFORMAT == 'PAYLOAD')))"/>
+      <importType mODULEGROUP="sam-agent" rEQUIREDIF="ENABLE_SAM == 'true'"/>
+      <importType mODULEGROUP="correlationid-policy" rEQUIREDIF="(ENABLE_CORRELATION == 'true') OR ((IS_STUDIO_EE_VERSION == 'true') AND (ENABLE_REGISTRY == 'true'))"/>
+      <importType mODULEGROUP="security-common" rEQUIREDIF="((ENABLE_SECURITY == 'true') AND ((SECURITY_TYPE == 'USER') OR (SECURITY_TYPE == 'SAML'))) OR ((IS_STUDIO_EE_VERSION == 'true') AND (ENABLE_REGISTRY == 'true'))"/>
+      <importType mODULE="jakarta.xml.ws-api-4.0.2.jar" nAME="jakarta.xml.ws-api-4.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.ws-api-4.0.2.jar" MVN="mvn:jakarta.xml.ws/jakarta.xml.ws-api/4.0.2"/>
+      <importType mODULE="jakarta.xml.bind-api-4.0.2.jar" nAME="jakarta.xml.bind-api-4.0.2" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/jakarta.xml.bind-api-4.0.2.jar" MVN="mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.2"/>
+      <importType mODULE="org.apache.servicemix.bundles.saaj-impl-1.5.1_1.jar" nAME="org.apache.servicemix.bundles.saaj-impl-1.5.1_1" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/org.apache.servicemix.bundles.saaj-impl-1.5.1_1.jar" MVN="mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.saaj-impl/1.5.1_1"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cMessageFilter">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cMessageFilter/cMessageFilter_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cRecipientList">
+    <value originalFamilyName="Routing" version="0.102" uriString="/components/cRecipientList/cRecipientList_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-groovy" rEQUIREDIF="LANGUAGES == 'groovy'"/>
+      <importType mODULEGROUP="camel-jsonpath-alldep" rEQUIREDIF="LANGUAGES == 'jsonpath'"/>
+      <importType mODULEGROUP="camel-saxon-alldep" rEQUIREDIF="LANGUAGES == 'xquery'"/>
+      <importType mODULE="geronimo-ws-metadata_2.0_spec-1.1.3.jar" nAME="geronimo-ws-metadata_2.0_spec-1.1.3" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.esb/lib/geronimo-ws-metadata_2.0_spec-1.1.3.jar" MVN="mvn:org.apache.geronimo.specs/geronimo-ws-metadata_2.0_spec/1.1.3"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cTry">
+    <value originalFamilyName="Exception Handling" version="0.102" uriString="/components/cTry/cTry_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cAWSS3">
+    <value originalFamilyName="AWS|Connectivity/File" version="0.102" uriString="/components/cAWSS3/cAWSS3_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <importType mODULEGROUP="camel-core" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-spring" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="camel-aws-s3" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULEGROUP="aws-jackson" rEQUIRED="true" rEQUIREDIF=""/>
+      <importType mODULE="httpcore-4.4.13.jar" nAME="httpcore-4.4.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpcore-4.4.13.jar" MVN="mvn:org.apache.httpcomponents/httpcore/4.4.13"/>
+      <importType mODULE="httpclient-4.5.13.jar" nAME="httpclient-4.5.13.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.http/lib/httpclient-4.5.13.jar" MVN="mvn:org.apache.httpcomponents/httpclient/4.5.13"/>
+      <importType mODULE="joda-time-2.11.1.jar" nAME="joda-time-2.11.1.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.designer.camel.components.localprovider/lib/joda-time-2.11.1.jar" MVN="mvn:joda-time/joda-time/2.11.1"/>
+      <importType mODULE="commons-logging" nAME="commons-logging" rEQUIRED="true" rEQUIREDIF="" MVN="mvn:commons-logging/commons-logging/1.2"/>
+      <importType mODULE="commons-codec-1.15.jar" nAME="commons-codec-1.15.jar" rEQUIRED="true" rEQUIREDIF="" urlPath="platform:/plugin/org.talend.libraries.apache.common/lib/commons-codec-1.15.jar" MVN="mvn:commons-codec/commons-codec/1.15"/>
+    </value>
+  </componentEntryMap>
+  <componentEntryMap key="cProcessor">
+    <value originalFamilyName="Custom" version="0.102" uriString="/components/cProcessor/cProcessor_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider"/>
+  </componentEntryMap>
+  <componentEntryMap key="cTalendJob">
+    <value originalFamilyName="Talend" pluginExtension="org.talend.designer.camel.components.localprovider" version="0.102" uriString="/components/cTalendJob/cTalendJob_java.xml" pathSource="components" sourceBundleName="org.talend.designer.camel.components.localprovider" providerId="org.talend.designer.camel.components.localprovider.CamelLocalComponentsProvider">
+      <PluginDependencies>org.talend.model</PluginDependencies>
+      <importType mODULEGROUP="camel-talendjob-alldep" rEQUIRED="true" rEQUIREDIF=""/>
+    </value>
+  </componentEntryMap>
+</component_cache:ComponentsCache>

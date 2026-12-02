@@ -1,0 +1,104 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Business/Marketo</FAMILY>
+    <FAMILY>Cloud/Marketo</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="1" MAX_OUTPUT="0"/>
+    <CONNECTOR NAME="MAIN" CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="1" BASE_SCHEMA="FLOW"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="marketo"/>
+    <PARAMETER NAME="connection.referencedComponent" FIELD="COMPONENT_LIST" NUM_ROW="2" FILTER="tMarketoConnection" GENERIC_AFTER="true">
+      <DEFAULT></DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.endpoint" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;https://123-ABC-456.mktorest.com/rest&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.clientAccessId" FIELD="TEXT" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.secretKey" FIELD="PASSWORD" NUM_ROW="9" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaInput.schema" FIELD="SCHEMA_TYPE" NUM_ROW="12" CONTEXT="FLOW" GENERIC_AFTER="true">
+    </PARAMETER>
+    <PARAMETER NAME="campaignAction" FIELD="CLOSED_LIST" NUM_ROW="15" GENERIC_AFTER="true">
+      <DEFAULT>get</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="get" VALUE="get"/>
+        <ITEM NAME="getById" VALUE="getById"/>
+        <ITEM NAME="schedule" VALUE="schedule"/>
+        <ITEM NAME="trigger" VALUE="trigger"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="triggerAction" FIELD="CLOSED_LIST" NUM_ROW="15" SHOW_IF="campaignAction == 'trigger'" GENERIC_AFTER="true">
+      <DEFAULT>request</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="request" VALUE="request"/>
+        <ITEM NAME="activate" VALUE="activate"/>
+        <ITEM NAME="deactivate" VALUE="deactivate"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="campaignId" FIELD="TEXT" NUM_ROW="19" SHOW_IF="campaignAction != 'get'">
+    </PARAMETER>
+    <PARAMETER NAME="campaignIds" FIELD="TEXT" NUM_ROW="24" SHOW_IF="campaignAction == 'get'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="campaignNames" FIELD="TEXT" NUM_ROW="30" SHOW_IF="campaignAction == 'get'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="programNames" FIELD="TEXT" NUM_ROW="37" SHOW_IF="campaignAction == 'get'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="workspaceNames" FIELD="TEXT" NUM_ROW="45" SHOW_IF="campaignAction == 'get'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="cloneToProgramName" FIELD="TEXT" NUM_ROW="54" SHOW_IF="campaignAction == 'schedule'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="runAt" FIELD="DATE" NUM_ROW="64" SHOW_IF="campaignAction == 'schedule'">
+    </PARAMETER>
+    <PARAMETER NAME="campaignTokens" FIELD="TABLE" NUM_ROW="75" SHOW_IF="(campaignAction == 'schedule' or (campaignAction == 'trigger' and triggerAction == 'request'))">
+      <ITEMS>
+        <ITEM NAME="tokenName"/>
+        <ITEM NAME="tokenValue"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="triggerCampaignForLeadsInBatch" FIELD="CHECK" NUM_ROW="87" SHOW_IF="(campaignAction == 'trigger' and triggerAction == 'request')" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="batchSize" FIELD="TEXT" NUM_ROW="100" SHOW_IF="(campaignAction == 'get' or (campaignAction == 'trigger' and (triggerAction == 'request' and triggerCampaignForLeadsInBatch == 'true')))">
+      <DEFAULT>300</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="dieOnError" FIELD="CHECK" NUM_ROW="114">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="schemaFlow.schema" FIELD="SCHEMA_TYPE" SHOW="false" CONTEXT="MAIN"/>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="connection.apiMode" FIELD="CLOSED_LIST" NUM_ROW="2" SHOW_IF="connection.referencedComponent == ''" GENERIC_AFTER="true">
+      <DEFAULT>REST</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="REST" VALUE="REST"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="connection.maxReconnAttemps" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>5</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="connection.attemptsIntervalTime" FIELD="TEXT" NUM_ROW="5" SHOW_IF="connection.referencedComponent == ''">
+      <DEFAULT>1000</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+    <RETURN NAME="NB_CALL" TYPE="id_Integer" AVAILABILITY="AFTER"/>
+  </RETURNS>
+</COMPONENT>

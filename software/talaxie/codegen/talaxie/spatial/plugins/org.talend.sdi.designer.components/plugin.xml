@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<plugin>
+   <extension
+         point="org.talend.core.components_provider">
+      <ComponentsProvider
+            class="org.talend.sdi.designer.components.ComponentsProvider"
+            folderName="sdi"
+            id="org.talend.sdi.designer.components.ComponentsProvider">
+      </ComponentsProvider>
+   </extension>
+   <!-- Bibliothèques des composants, en URI Maven (GeoTools 35.2 et ses dépendances : dépôt
+        https://repo.osgeo.org/repository/release pour les gt-*, Maven Central pour le reste).
+        Les composants les importent par groupe (IMPORT MODULE_GROUP). Liste obtenue par
+        « mvn dependency:list » sur gt-main, gt-referencing, gt-epsg-hsql, gt-shapefile, gt-cql,
+        gt-jdbc-postgis, gt-wfs-ng, gt-xsd-gml2 et gt-xsd-gml3. -->
+   <extension point="org.talend.core.runtime.librariesNeeded">
+      <libraryNeeded id="re2j-1.8.jar" name="re2j-1.8.jar" mvn_uri="mvn:com.google.re2j/re2j/1.8" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-dbcp-1.4.jar" name="commons-dbcp-1.4.jar" mvn_uri="mvn:commons-dbcp/commons-dbcp/1.4" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-io-2.21.0.jar" name="commons-io-2.21.0.jar" mvn_uri="mvn:commons-io/commons-io/2.21.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-jxpath-1.4.0.jar" name="commons-jxpath-1.4.0.jar" mvn_uri="mvn:commons-jxpath/commons-jxpath/1.4.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-pool-1.5.4.jar" name="commons-pool-1.5.4.jar" mvn_uri="mvn:commons-pool/commons-pool/1.5.4" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jgridshift-core-1.3.jar" name="jgridshift-core-1.3.jar" mvn_uri="mvn:it.geosolutions.jgridshift/jgridshift-core/1.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jakarta.annotation-api-1.3.4.jar" name="jakarta.annotation-api-1.3.4.jar" mvn_uri="mvn:jakarta.annotation/jakarta.annotation-api/1.3.4" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jakarta.inject-api-2.0.1.jar" name="jakarta.inject-api-2.0.1.jar" mvn_uri="mvn:jakarta.inject/jakarta.inject-api/2.0.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="unit-api-2.2.jar" name="unit-api-2.2.jar" mvn_uri="mvn:javax.measure/unit-api/2.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="GeographicLib-Java-1.49.jar" name="GeographicLib-Java-1.49.jar" mvn_uri="mvn:net.sf.geographiclib/GeographicLib-Java/1.49" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-collections4-4.5.0.jar" name="commons-collections4-4.5.0.jar" mvn_uri="mvn:org.apache.commons/commons-collections4/4.5.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-lang3-3.18.0.jar" name="commons-lang3-3.18.0.jar" mvn_uri="mvn:org.apache.commons/commons-lang3/3.18.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-text-1.15.0.jar" name="commons-text-1.15.0.jar" mvn_uri="mvn:org.apache.commons/commons-text/1.15.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="httpclient5-5.6.3.jar" name="httpclient5-5.6.3.jar" mvn_uri="mvn:org.apache.httpcomponents.client5/httpclient5/5.6.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="httpcore5-h2-5.4.3.jar" name="httpcore5-h2-5.4.3.jar" mvn_uri="mvn:org.apache.httpcomponents.core5/httpcore5-h2/5.4.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="httpcore5-5.4.3.jar" name="httpcore5-5.4.3.jar" mvn_uri="mvn:org.apache.httpcomponents.core5/httpcore5/5.4.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="xml-commons-resolver-1.2.jar" name="xml-commons-resolver-1.2.jar" mvn_uri="mvn:org.apache.xml/xml-commons-resolver/1.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="apiguardian-api-1.1.2.jar" name="apiguardian-api-1.1.2.jar" mvn_uri="mvn:org.apiguardian/apiguardian-api/1.1.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="checker-qual-3.55.1.jar" name="checker-qual-3.55.1.jar" mvn_uri="mvn:org.checkerframework/checker-qual/3.55.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="org.eclipse.emf.common-2.15.0.jar" name="org.eclipse.emf.common-2.15.0.jar" mvn_uri="mvn:org.eclipse.emf/org.eclipse.emf.common/2.15.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="org.eclipse.emf.ecore.xmi-2.15.0.jar" name="org.eclipse.emf.ecore.xmi-2.15.0.jar" mvn_uri="mvn:org.eclipse.emf/org.eclipse.emf.ecore.xmi/2.15.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="org.eclipse.emf.ecore-2.15.0.jar" name="org.eclipse.emf.ecore-2.15.0.jar" mvn_uri="mvn:org.eclipse.emf/org.eclipse.emf.ecore/2.15.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="imagen-core-0.9.3.jar" name="imagen-core-0.9.3.jar" mvn_uri="mvn:org.eclipse.imagen/imagen-core/0.9.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="imagen-iterators-0.9.3.jar" name="imagen-iterators-0.9.3.jar" mvn_uri="mvn:org.eclipse.imagen/imagen-iterators/0.9.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="imagen-utilities-0.9.3.jar" name="imagen-utilities-0.9.3.jar" mvn_uri="mvn:org.eclipse.imagen/imagen-utilities/0.9.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="org.eclipse.xsd-2.12.0.jar" name="org.eclipse.xsd-2.12.0.jar" mvn_uri="mvn:org.eclipse.xsd/org.eclipse.xsd/2.12.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="ejml-core-0.41.jar" name="ejml-core-0.41.jar" mvn_uri="mvn:org.ejml/ejml-core/0.41" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="ejml-ddense-0.41.jar" name="ejml-ddense-0.41.jar" mvn_uri="mvn:org.ejml/ejml-ddense/0.41" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-jdbc-postgis-35.2.jar" name="gt-jdbc-postgis-35.2.jar" mvn_uri="mvn:org.geotools.jdbc/gt-jdbc-postgis/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="net.opengis.fes-35.2.jar" name="net.opengis.fes-35.2.jar" mvn_uri="mvn:org.geotools.ogc/net.opengis.fes/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="net.opengis.ows-35.2.jar" name="net.opengis.ows-35.2.jar" mvn_uri="mvn:org.geotools.ogc/net.opengis.ows/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="net.opengis.wfs-35.2.jar" name="net.opengis.wfs-35.2.jar" mvn_uri="mvn:org.geotools.ogc/net.opengis.wfs/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="org.w3.xlink-35.2.jar" name="org.w3.xlink-35.2.jar" mvn_uri="mvn:org.geotools.ogc/org.w3.xlink/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-core-35.2.jar" name="gt-xsd-core-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-core/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-fes-35.2.jar" name="gt-xsd-fes-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-fes/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-filter-35.2.jar" name="gt-xsd-filter-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-filter/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-gml2-35.2.jar" name="gt-xsd-gml2-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-gml2/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-gml3-35.2.jar" name="gt-xsd-gml3-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-gml3/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-ows-35.2.jar" name="gt-xsd-ows-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-ows/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xsd-wfs-35.2.jar" name="gt-xsd-wfs-35.2.jar" mvn_uri="mvn:org.geotools.xsd/gt-xsd-wfs/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-api-35.2.jar" name="gt-api-35.2.jar" mvn_uri="mvn:org.geotools/gt-api/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-app-schema-resolver-35.2.jar" name="gt-app-schema-resolver-35.2.jar" mvn_uri="mvn:org.geotools/gt-app-schema-resolver/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-complex-35.2.jar" name="gt-complex-35.2.jar" mvn_uri="mvn:org.geotools/gt-complex/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-cql-35.2.jar" name="gt-cql-35.2.jar" mvn_uri="mvn:org.geotools/gt-cql/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-epsg-hsql-35.2.jar" name="gt-epsg-hsql-35.2.jar" mvn_uri="mvn:org.geotools/gt-epsg-hsql/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-gml-geometry-streaming-35.2.jar" name="gt-gml-geometry-streaming-35.2.jar" mvn_uri="mvn:org.geotools/gt-gml-geometry-streaming/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-http-commons-35.2.jar" name="gt-http-commons-35.2.jar" mvn_uri="mvn:org.geotools/gt-http-commons/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-http-35.2.jar" name="gt-http-35.2.jar" mvn_uri="mvn:org.geotools/gt-http/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-jdbc-35.2.jar" name="gt-jdbc-35.2.jar" mvn_uri="mvn:org.geotools/gt-jdbc/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-main-35.2.jar" name="gt-main-35.2.jar" mvn_uri="mvn:org.geotools/gt-main/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-metadata-35.2.jar" name="gt-metadata-35.2.jar" mvn_uri="mvn:org.geotools/gt-metadata/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-referencing-35.2.jar" name="gt-referencing-35.2.jar" mvn_uri="mvn:org.geotools/gt-referencing/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-shapefile-35.2.jar" name="gt-shapefile-35.2.jar" mvn_uri="mvn:org.geotools/gt-shapefile/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-wfs-ng-35.2.jar" name="gt-wfs-ng-35.2.jar" mvn_uri="mvn:org.geotools/gt-wfs-ng/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="gt-xml-35.2.jar" name="gt-xml-35.2.jar" mvn_uri="mvn:org.geotools/gt-xml/35.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="hsqldb-2.7.4.jar" name="hsqldb-2.7.4.jar" mvn_uri="mvn:org.hsqldb/hsqldb/2.7.4" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jts-core-1.20.0.jar" name="jts-core-1.20.0.jar" mvn_uri="mvn:org.locationtech.jts/jts-core/1.20.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="postgresql-42.7.14.jar" name="postgresql-42.7.14.jar" mvn_uri="mvn:org.postgresql/postgresql/42.7.14" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="slf4j-api-1.7.36.jar" name="slf4j-api-1.7.36.jar" mvn_uri="mvn:org.slf4j/slf4j-api/1.7.36" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="picocontainer-1.2.jar" name="picocontainer-1.2.jar" mvn_uri="mvn:picocontainer/picocontainer/1.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="si-quantity-2.1.jar" name="si-quantity-2.1.jar" mvn_uri="mvn:si.uom/si-quantity/2.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="si-units-2.1.jar" name="si-units-2.1.jar" mvn_uri="mvn:si.uom/si-units/2.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="systems-common-2.1.jar" name="systems-common-2.1.jar" mvn_uri="mvn:systems.uom/systems-common/2.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="indriya-2.2.jar" name="indriya-2.2.jar" mvn_uri="mvn:tech.units/indriya/2.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="uom-lib-common-2.2.jar" name="uom-lib-common-2.2.jar" mvn_uri="mvn:tech.uom.lib/uom-lib-common/2.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jackson-core-3.2.3.jar" name="jackson-core-3.2.3.jar" mvn_uri="mvn:tools.jackson.core/jackson-core/3.2.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <!-- Bibliothèques des composants de métadonnées et de géocodage (inchangées). -->
+      <libraryNeeded id="dom4j-1.6.1.jar" name="dom4j-1.6.1.jar" mvn_uri="mvn:dom4j/dom4j/1.6.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jaxen-1.1.1.jar" name="jaxen-1.1.1.jar" mvn_uri="mvn:jaxen/jaxen/1.1.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="jdom-1.0.jar" name="jdom-1.0.jar" mvn_uri="mvn:jdom/jdom/1.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-httpclient-3.1.jar" name="commons-httpclient-3.1.jar" mvn_uri="mvn:commons-httpclient/commons-httpclient/3.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-logging-1.1.1.jar" name="commons-logging-1.1.1.jar" mvn_uri="mvn:commons-logging/commons-logging/1.1.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-codec-1.2.jar" name="commons-codec-1.2.jar" mvn_uri="mvn:commons-codec/commons-codec/1.2" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="xercesImpl-2.7.1.jar" name="xercesImpl-2.7.1.jar" mvn_uri="mvn:xerces/xercesImpl/2.7.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="xml-apis-1.3.03.jar" name="xml-apis-1.3.03.jar" mvn_uri="mvn:xml-apis/xml-apis/1.3.03" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <!-- Importées par nom par les composants du bac à sable (sCSWRequest, sGeoServerPublisher), non portés. -->
+      <libraryNeeded id="commons-codec-1.3.jar" name="commons-codec-1.3.jar" mvn_uri="mvn:commons-codec/commons-codec/1.3" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-codec-1.4.jar" name="commons-codec-1.4.jar" mvn_uri="mvn:commons-codec/commons-codec/1.4" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="commons-httpclient-3.0.1.jar" name="commons-httpclient-3.0.1.jar" mvn_uri="mvn:commons-httpclient/commons-httpclient/3.0.1" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <libraryNeeded id="log4j-1.2.15.jar" name="log4j-1.2.15.jar" mvn_uri="mvn:log4j/log4j/1.2.15" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <!-- Type Geometry, métadonnées, GeoServer : construit par java21/pom.xml, livré dans sGeoInput. -->
+      <libraryNeeded id="org.talend.sdi.jar" name="org.talend.sdi.jar" mvn_uri="mvn:org.talend.libraries/org.talend.sdi/7.5.0" language="java" required="true" context="plugin:org.talend.sdi.designer.components"/>
+      <!-- Type Geometry et JTS : tout composant géométrique. -->
+      <libraryNeededGroup id="sdi-core">
+         <library id="org.talend.sdi.jar"/>
+         <library id="jts-core-1.20.0.jar"/>
+         <library id="gt-api-35.2.jar"/>
+         <library id="gt-referencing-35.2.jar"/>
+         <library id="gt-metadata-35.2.jar"/>
+      </libraryNeededGroup>
+      <!-- GeoTools entier : lecture et écriture (shapefile, PostGIS, WFS), projections, GML. -->
+      <libraryNeededGroup id="sdi-geotools">
+         <library id="re2j-1.8.jar"/>
+         <library id="commons-dbcp-1.4.jar"/>
+         <library id="commons-io-2.21.0.jar"/>
+         <library id="commons-jxpath-1.4.0.jar"/>
+         <library id="commons-pool-1.5.4.jar"/>
+         <library id="jgridshift-core-1.3.jar"/>
+         <library id="jakarta.annotation-api-1.3.4.jar"/>
+         <library id="jakarta.inject-api-2.0.1.jar"/>
+         <library id="unit-api-2.2.jar"/>
+         <library id="GeographicLib-Java-1.49.jar"/>
+         <library id="commons-collections4-4.5.0.jar"/>
+         <library id="commons-lang3-3.18.0.jar"/>
+         <library id="commons-text-1.15.0.jar"/>
+         <library id="httpclient5-5.6.3.jar"/>
+         <library id="httpcore5-h2-5.4.3.jar"/>
+         <library id="httpcore5-5.4.3.jar"/>
+         <library id="xml-commons-resolver-1.2.jar"/>
+         <library id="apiguardian-api-1.1.2.jar"/>
+         <library id="checker-qual-3.55.1.jar"/>
+         <library id="org.eclipse.emf.common-2.15.0.jar"/>
+         <library id="org.eclipse.emf.ecore.xmi-2.15.0.jar"/>
+         <library id="org.eclipse.emf.ecore-2.15.0.jar"/>
+         <library id="imagen-core-0.9.3.jar"/>
+         <library id="imagen-iterators-0.9.3.jar"/>
+         <library id="imagen-utilities-0.9.3.jar"/>
+         <library id="org.eclipse.xsd-2.12.0.jar"/>
+         <library id="ejml-core-0.41.jar"/>
+         <library id="ejml-ddense-0.41.jar"/>
+         <library id="gt-jdbc-postgis-35.2.jar"/>
+         <library id="net.opengis.fes-35.2.jar"/>
+         <library id="net.opengis.ows-35.2.jar"/>
+         <library id="net.opengis.wfs-35.2.jar"/>
+         <library id="org.w3.xlink-35.2.jar"/>
+         <library id="gt-xsd-core-35.2.jar"/>
+         <library id="gt-xsd-fes-35.2.jar"/>
+         <library id="gt-xsd-filter-35.2.jar"/>
+         <library id="gt-xsd-gml2-35.2.jar"/>
+         <library id="gt-xsd-gml3-35.2.jar"/>
+         <library id="gt-xsd-ows-35.2.jar"/>
+         <library id="gt-xsd-wfs-35.2.jar"/>
+         <library id="gt-api-35.2.jar"/>
+         <library id="gt-app-schema-resolver-35.2.jar"/>
+         <library id="gt-complex-35.2.jar"/>
+         <library id="gt-cql-35.2.jar"/>
+         <library id="gt-epsg-hsql-35.2.jar"/>
+         <library id="gt-gml-geometry-streaming-35.2.jar"/>
+         <library id="gt-http-commons-35.2.jar"/>
+         <library id="gt-http-35.2.jar"/>
+         <library id="gt-jdbc-35.2.jar"/>
+         <library id="gt-main-35.2.jar"/>
+         <library id="gt-metadata-35.2.jar"/>
+         <library id="gt-referencing-35.2.jar"/>
+         <library id="gt-shapefile-35.2.jar"/>
+         <library id="gt-wfs-ng-35.2.jar"/>
+         <library id="gt-xml-35.2.jar"/>
+         <library id="hsqldb-2.7.4.jar"/>
+         <library id="jts-core-1.20.0.jar"/>
+         <library id="postgresql-42.7.14.jar"/>
+         <library id="slf4j-api-1.7.36.jar"/>
+         <library id="picocontainer-1.2.jar"/>
+         <library id="si-quantity-2.1.jar"/>
+         <library id="si-units-2.1.jar"/>
+         <library id="systems-common-2.1.jar"/>
+         <library id="indriya-2.2.jar"/>
+         <library id="uom-lib-common-2.2.jar"/>
+         <library id="jackson-core-3.2.3.jar"/>
+         <library id="org.talend.sdi.jar"/>
+      </libraryNeededGroup>
+      <!-- Métadonnées ISO et services (dom4j, HttpClient 3). -->
+      <libraryNeededGroup id="sdi-metadata">
+         <library id="org.talend.sdi.jar"/>
+         <library id="dom4j-1.6.1.jar"/>
+         <library id="jaxen-1.1.1.jar"/>
+         <library id="jdom-1.0.jar"/>
+         <library id="commons-httpclient-3.1.jar"/>
+         <library id="commons-logging-1.1.1.jar"/>
+         <library id="commons-codec-1.2.jar"/>
+         <library id="xercesImpl-2.7.1.jar"/>
+         <library id="xml-apis-1.3.03.jar"/>
+      </libraryNeededGroup>
+   </extension>
+</plugin>

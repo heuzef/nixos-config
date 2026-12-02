@@ -1,0 +1,76 @@
+<COMPONENT>
+  <HEADER VERSION="0.38.0.SNAPSHOT" STATUS="" STARTABLE="true" SCHEMA_AUTO_PROPAGATE="false" DATA_AUTO_PROPAGATE="false" HAS_CONDITIONAL_OUTPUTS="false"/>
+  <FAMILIES>
+    <FAMILY>Cloud/Google Drive</FAMILY>
+  </FAMILIES>
+  <CONNECTORS>
+    <CONNECTOR CTYPE="FLOW" MAX_INPUT="0" MAX_OUTPUT="0"/>
+    <CONNECTOR CTYPE="ITERATE" MAX_OUTPUT="-1" MAX_INPUT="1"/>
+    <CONNECTOR CTYPE="RUN_IF"/>
+    <CONNECTOR CTYPE="COMPONENT_OK"/>
+    <CONNECTOR CTYPE="COMPONENT_ERROR"/>
+    <CONNECTOR CTYPE="SUBJOB_OK"/>
+    <CONNECTOR CTYPE="SUBJOB_ERROR"/>
+  </CONNECTORS>
+  <PARAMETERS>
+    <PARAMETER NAME="PROPERTY" FIELD="PROPERTY_TYPE" NUM_ROW="0" REPOSITORY_VALUE="GoogleDrive"/>
+    <PARAMETER NAME="applicationName" FIELD="TEXT" NUM_ROW="1">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="oAuthMethod" FIELD="CLOSED_LIST" NUM_ROW="3" GENERIC_AFTER="true">
+      <DEFAULT>InstalledApplicationWithIdAndSecret</DEFAULT>
+      <ITEMS>
+        <ITEM NAME="InstalledApplicationWithIdAndSecret" VALUE="InstalledApplicationWithIdAndSecret"/>
+        <ITEM NAME="InstalledApplicationWithJSON" VALUE="InstalledApplicationWithJSON"/>
+        <ITEM NAME="ServiceAccount" VALUE="ServiceAccount"/>
+      </ITEMS>
+    </PARAMETER>
+    <PARAMETER NAME="accessToken" FIELD="TEXT" NUM_ROW="6" SHOW="false">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientId" FIELD="TEXT" NUM_ROW="10" SHOW_IF="oAuthMethod == 'InstalledApplicationWithIdAndSecret'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientSecret" FIELD="PASSWORD" NUM_ROW="10" SHOW_IF="oAuthMethod == 'InstalledApplicationWithIdAndSecret'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="clientSecretFile" FIELD="FILE" NUM_ROW="15" SHOW_IF="oAuthMethod == 'InstalledApplicationWithJSON'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="serviceAccountFile" FIELD="FILE" NUM_ROW="21" SHOW_IF="oAuthMethod == 'ServiceAccount'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useProxy" FIELD="CHECK" NUM_ROW="28" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxyHost" FIELD="TEXT" NUM_ROW="36" SHOW_IF="useProxy == 'true'">
+      <DEFAULT>&quot;127.0.0.1&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="proxyPort" FIELD="TEXT" NUM_ROW="36" SHOW_IF="useProxy == 'true'">
+      <DEFAULT>8087</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="useSSL" FIELD="CHECK" NUM_ROW="45" GENERIC_AFTER="true">
+      <DEFAULT>false</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslAlgorithm" FIELD="TEXT" NUM_ROW="55" SHOW_IF="useSSL == 'true'">
+      <DEFAULT>&quot;SSL&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslTrustStore" FIELD="FILE" NUM_ROW="55" SHOW_IF="useSSL == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="sslTrustStorePassword" FIELD="PASSWORD" NUM_ROW="55" SHOW_IF="useSSL == 'true'">
+      <DEFAULT>&quot;&quot;</DEFAULT>
+    </PARAMETER>
+  </PARAMETERS>
+  <ADVANCED_PARAMETERS>
+    <PARAMETER NAME="datastorePath" FIELD="DIRECTORY" NUM_ROW="1" SHOW_IF="oAuthMethod != 'ServiceAccount'">
+      <DEFAULT>&quot;C:/Users/User/.credentials/talend-googledrive&quot;</DEFAULT>
+    </PARAMETER>
+    <PARAMETER NAME="readTimeout" FIELD="TEXT" NUM_ROW="3">
+      <DEFAULT>30</DEFAULT>
+    </PARAMETER>
+  </ADVANCED_PARAMETERS>
+  <CODEGENERATION><IMPORTS/></CODEGENERATION>
+  <RETURNS>
+  </RETURNS>
+</COMPONENT>
