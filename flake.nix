@@ -45,6 +45,8 @@
               networking.hostName = "pgmr";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              # Back up conflicting files instead of failing
+              home-manager.backupFileExtension = "backup";
               home-manager.sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
               home-manager.users.heuzef.imports = [
                 ./home.nix
@@ -73,6 +75,8 @@
               networking.hostName = "x240";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              # Back up conflicting files instead of failing
+              home-manager.backupFileExtension = "backup";
               home-manager.sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
               home-manager.users.heuzef = import ./home.nix;
             }
@@ -98,6 +102,8 @@
               networking.hostName = "latitude3380";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              # Back up conflicting files instead of failing
+              home-manager.backupFileExtension = "backup";
               home-manager.sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
               home-manager.users.heuzef.imports = [
                 ./home.nix
