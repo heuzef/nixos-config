@@ -8,3 +8,6 @@ secrets/*
 !secrets/*.enc*
 !secrets/*.pub
 !secrets/*.sh
+
+# Types the Claude Code engine writes beside a loaded mod
+software/anthropic/plugins/*/.claude-plugin/types/

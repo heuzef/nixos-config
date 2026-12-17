@@ -19,6 +19,15 @@ in
   # Instructions shared with the other agents (opencode, Zed).
   home.file."AGENT.md".text = agentContext;
 
+  # Electric Blue mod: warm high-tech blue look with an animated circuit backdrop
+  # (desktop/mobile apps), sparks under the fullscreen terminal and a charge gauge
+  # in the status line. The electricity grows as the context window fills.
+  #
+  # Linked as one directory symlink into the store rather than through
+  # `programs.claude-code.plugins`: that option links each top-level entry
+  # separately, and Claude Code refuses a mod whose files resolve outside its folder.
+  home.file.".claude/skills/electric-blue".source = ./plugins/electric-blue;
+
   # Shared MCP connectors
   # https://home-manager-options.extranix.com/?query=programs.mcp
   #

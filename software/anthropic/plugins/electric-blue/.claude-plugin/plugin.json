@@ -1,0 +1,10 @@
+{
+  "name": "electric-blue",
+  "version": "0.1.0",
+  "author": {
+    "name": "Heuzef"
+  },
+  "description": "Warm high-tech blue look with electric animations that grow as the context window fills",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}
