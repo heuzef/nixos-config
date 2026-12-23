@@ -63,6 +63,7 @@
     lastversion
     libreoffice-stable
     librewolf
+    mediawriter
     mpv
     naps2
     nodejs_22
