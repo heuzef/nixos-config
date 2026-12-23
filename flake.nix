@@ -113,6 +113,37 @@
             }
           ];
         };
+
+        # elitebook650
+        elitebook650 = lib.nixosSystem {
+          inherit system;
+          # Systems modules
+          modules = [
+            ./configuration.nix
+            # ./network/vpn.nix
+            # ./network/wifi.nix
+            ./network/bluetooth.nix
+            ./software/docker/docker.nix
+            ./software/python/python.nix
+            ./hardware/elitebook650.nix # sudo nixos-generate-config --show-hardware-config
+            ./hardware/printers.nix # https://nixos.wiki/wiki/Printing
+            # Home-Manager modules
+            home-manager.nixosModules.home-manager
+            {
+              networking.hostName = "elitebook650";
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              # Back up conflicting files instead of failing
+              home-manager.backupFileExtension = "backup";
+              home-manager.sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
+              home-manager.users.heuzef.imports = [
+                ./home.nix
+                ./software/zed/zed.nix
+                ./software/anthropic/claude.nix
+              ];
+            }
+          ];
+        };
       };
     };
 }
