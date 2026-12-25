@@ -125,6 +125,7 @@
             ./network/bluetooth.nix
             ./software/docker/docker.nix
             ./software/python/python.nix
+            ./software/steam/steam.nix
             ./hardware/elitebook650.nix # sudo nixos-generate-config --show-hardware-config
             ./hardware/printers.nix # https://nixos.wiki/wiki/Printing
             # Home-Manager modules
