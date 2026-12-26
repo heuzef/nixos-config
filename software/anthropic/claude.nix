@@ -83,8 +83,19 @@ in
       voiceEnabled = true;
       permissions.defaultMode = "auto";
 
-      # Synced from claude.ai but unused in the CLI: keep them out of the session context.
+      # Third-party marketplaces: Claude Code clones them and installs the plugins enabled below.
+      extraKnownMarketplaces = {
+        # Skill for building sites with the Blowfish Hugo theme.
+        blowfish.source = {
+          source = "github";
+          repo = "nunocoracao/blowfish";
+        };
+      };
+
       enabledPlugins = {
+        "blowfish@blowfish" = true;
+
+        # Synced from claude.ai but unused in the CLI: keep them out of the session context.
         "data@synced" = false;
         "cowork-plugin-management@synced" = false;
       };
