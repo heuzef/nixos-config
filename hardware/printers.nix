@@ -46,6 +46,10 @@
   # udev rule to allow USB devices
   services.udev.extraRules = ''
     SUBSYSTEM=="usb", ATTRS{idVendor}=="04f9", ATTRS{idProduct}=="20af", MODE="0666"
+
+    # Prusa Research devices (MK3/MK4 printers, MMU2S/MMU3): keep ModemManager away
+    # from their serial ports so it does not interfere with communication or flashing
+    ATTRS{idVendor}=="2c99", ENV{ID_MM_DEVICE_IGNORE}="1"
   '';
 
   environment.systemPackages = with pkgs; [

@@ -95,7 +95,7 @@
   users.users.heuzef = {
     isNormalUser = true;
     description = "heuzef";
-    extraGroups = [ "networkmanager" "wheel" "kvm" "libvirtd" "docker"];
+    extraGroups = [ "networkmanager" "wheel" "kvm" "libvirtd" "docker" "dialout"];
   };
 
   # List packages installed in system profile.
